@@ -16,4 +16,9 @@ export const config = {
     .map((s) => s.trim())
     .filter(Boolean),
   videoAutostart: (env.VIDEO_AUTOSTART ?? 'true') === 'true',
+  incidentDbPath: env.INCIDENT_DB_PATH ?? '/app/data/incident-store.json',
+  activeBugs: (env.ACTIVE_BUGS ?? '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean),
 };

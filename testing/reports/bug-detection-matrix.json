@@ -1,0 +1,74 @@
+﻿[
+    {
+        "Bug":  "BUG-01",
+        "RunId":  "run-2026-12-19T14-38-10",
+        "Health":  "UNHEALTHY",
+        "TargetScenario":  "L1-DoubleClick-Join",
+        "Status":  "FAIL",
+        "Detected":  true,
+        "Actual":  "Duplicate participation detected: API=2, UI=2 entries for \"Rapid Responder\""
+    },
+    {
+        "Bug":  "BUG-02",
+        "RunId":  "run-2026-12-19T14-38-31",
+        "Health":  "UNHEALTHY",
+        "TargetScenario":  "L1-End-Incident-Truth",
+        "Status":  "FAIL",
+        "Detected":  true,
+        "Actual":  "False success detected! Toast=\"Incident ended\", UI status=\"active\", API status=\"active\""
+    },
+    {
+        "Bug":  "BUG-03",
+        "RunId":  "run-2026-12-19T14-38-51",
+        "Health":  "UNHEALTHY",
+        "TargetScenario":  "L2-Map-Geospatial",
+        "Status":  "FAIL",
+        "Detected":  true,
+        "Actual":  "drone-1 mismatch: map=(18.561300, 73.695823) vs sim=(18.561300, 73.694400) [delta=158m]"
+    },
+    {
+        "Bug":  "BUG-04",
+        "RunId":  "run-2026-12-19T14-39-32",
+        "Health":  "UNHEALTHY",
+        "TargetScenario":  "L2-Telemetry-Freshness",
+        "Status":  "FAIL",
+        "Detected":  true,
+        "Actual":  "Stale telemetry falsely shown as \"fresh\" while simulator=\"disconnected\" (lastUpdate=\"976 ms ago\")"
+    },
+    {
+        "Bug":  "BUG-05",
+        "RunId":  "run-2026-12-19T14-40-12",
+        "Health":  "UNHEALTHY",
+        "TargetScenario":  "L2-Video-Association",
+        "Status":  "FAIL",
+        "Detected":  true,
+        "Actual":  "Stream mismatch! Drone 1 tile={\"bound\":\"drone-1\",\"streamDrone\":\"drone-1\",\"url\":\"http://localhost:8889/drone-1/whep\"}, Drone 2 tile={\"bound\":\"drone-2\",\"streamDrone\":\"drone-1\",\"url\":\"http://localhost:8889/drone-1/whep\"}"
+    },
+    {
+        "Bug":  "BUG-06",
+        "RunId":  "run-2026-12-19T14-40-53",
+        "Health":  "UNHEALTHY",
+        "TargetScenario":  "L3-MultiUser-Sync",
+        "Status":  "FAIL",
+        "Detected":  true,
+        "Actual":  "Chat synced (227 ms), but shared marker \"Chemical Drum\" did NOT synchronize to Session B"
+    },
+    {
+        "Bug":  "BUG-07",
+        "RunId":  "run-2026-12-19T14-41-16",
+        "Health":  "UNHEALTHY",
+        "TargetScenario":  "L3-Network-Recovery",
+        "Status":  "FAIL",
+        "Detected":  true,
+        "Actual":  "Duplicate message detected after reconnect! \"Before disconnect run-2026-12-19T14-41-16\" appeared 2 times"
+    },
+    {
+        "Bug":  "BUG-08",
+        "RunId":  "run-2026-12-19T14-41-46",
+        "Health":  "UNHEALTHY",
+        "TargetScenario":  "L3-Late-Join-And-History",
+        "Status":  "FAIL",
+        "Detected":  true,
+        "Actual":  "Missing marker_added audit event; participant_left attributed to \"Unknown Responder\" instead of \"Responder Lee\""
+    }
+]

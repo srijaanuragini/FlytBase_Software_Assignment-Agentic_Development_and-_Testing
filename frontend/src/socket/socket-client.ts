@@ -14,9 +14,12 @@ export class SocketClient {
   private socket: Socket | null = null;
   private handlers = new Map<string, Set<Handler>>();
   private statusListeners = new Set<(s: SocketStatus) => void>();
+  private reconnectListeners = new Set<() => void>();
+  private hasConnectedOnce = false;
 
   connect(url: string, orgId: string): void {
     if (this.socket) this.disconnect();
+    this.hasConnectedOnce = false;
     this.setStatus('connecting');
     const socket = io(url, {
       auth: { 'org-id': orgId },
@@ -27,9 +30,16 @@ export class SocketClient {
     this.socket = socket;
 
     socket.on('connect', () => {
+      const isReconnect = this.hasConnectedOnce;
+      this.hasConnectedOnce = true;
       this.setStatus('connected');
       for (const topic of this.handlers.keys()) {
-        socket.emit(CLIENT_EVENTS.SUBSCRIBE, { topic });
+        if (!topic.startsWith('incident:') && topic !== 'incidents:list_updated') {
+          socket.emit(CLIENT_EVENTS.SUBSCRIBE, { topic });
+        }
+      }
+      if (isReconnect) {
+        for (const cb of this.reconnectListeners) cb();
       }
     });
 
@@ -73,13 +83,41 @@ export class SocketClient {
       this.socket.disconnect();
       this.socket = null;
     }
+    this.hasConnectedOnce = false;
     this.setStatus('disconnected');
+  }
+
+  emit(event: string, payload: unknown): void {
+    this.socket?.emit(event, payload);
   }
 
   onStatus(cb: (s: SocketStatus) => void): () => void {
     this.statusListeners.add(cb);
     return () => {
       this.statusListeners.delete(cb);
+    };
+  }
+
+  onReconnect(cb: () => void): () => void {
+    this.reconnectListeners.add(cb);
+    return () => {
+      this.reconnectListeners.delete(cb);
+    };
+  }
+
+  /** Listen to a non-topic socket event (e.g. incident:*). Does not emit Subscribe. */
+  onEvent(event: string, handler: Handler): () => void {
+    let set = this.handlers.get(event);
+    if (!set) {
+      set = new Set();
+      this.handlers.set(event, set);
+    }
+    set.add(handler);
+    return () => {
+      const current = this.handlers.get(event);
+      if (!current) return;
+      current.delete(handler);
+      if (current.size === 0) this.handlers.delete(event);
     };
   }
 

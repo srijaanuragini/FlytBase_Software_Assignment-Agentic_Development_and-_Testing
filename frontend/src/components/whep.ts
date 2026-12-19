@@ -1,7 +1,7 @@
-export type WhepState = 'connecting' | 'playing' | 'reconnecting';
+export type WhepState = 'connecting' | 'playing' | 'frozen' | 'reconnecting';
 
 const RETRY_MS = 1500;
-const STALL_MS = 4000;
+const STALL_MS = 2800;
 
 function waitForIceGathering(pc: RTCPeerConnection, timeoutMs = 3000): Promise<void> {
   if (pc.iceGatheringState === 'complete') return Promise.resolve();
@@ -44,10 +44,8 @@ async function openSession(url: string, video: HTMLVideoElement, onPlaying: () =
 }
 
 /**
- * Plays a WHEP stream and keeps it alive: any failure (path missing, peer
- * connection dropped, frames stalled) triggers a reconnect after a short pause,
- * forever, until the returned cleanup runs. That is what makes video faults
- * injected from the dashboard recover on their own.
+ * Plays a WHEP stream with genuine frame-progress monitoring so a frozen feed
+ * transitions to 'frozen' and then 'reconnecting' — never left labeled 'live'.
  */
 export function playWhep(url: string, video: HTMLVideoElement, onState: (s: WhepState) => void): () => void {
   let pc: RTCPeerConnection | null = null;
@@ -57,10 +55,34 @@ export function playWhep(url: string, video: HTMLVideoElement, onState: (s: Whep
   let lastTime = -1;
   let lastProgress = Date.now();
   let first = true;
+  let frameCbId: number | null = null;
+  let isFrozen = false;
+
+  const videoWithRvfc = video as HTMLVideoElement & {
+    requestVideoFrameCallback?: (cb: () => void) => number;
+    cancelVideoFrameCallback?: (id: number) => void;
+  };
+
+  const trackFrames = () => {
+    if (cancelled || !videoWithRvfc.requestVideoFrameCallback) return;
+    frameCbId = videoWithRvfc.requestVideoFrameCallback(() => {
+      if (cancelled) return;
+      lastProgress = Date.now();
+      if (isFrozen) {
+        isFrozen = false;
+        onState('playing');
+      }
+      trackFrames();
+    });
+  };
 
   const closePc = () => {
     if (stallTimer) clearInterval(stallTimer);
     stallTimer = null;
+    if (frameCbId !== null && videoWithRvfc.cancelVideoFrameCallback) {
+      videoWithRvfc.cancelVideoFrameCallback(frameCbId);
+      frameCbId = null;
+    }
     pc?.close();
     pc = null;
   };
@@ -78,14 +100,24 @@ export function playWhep(url: string, video: HTMLVideoElement, onState: (s: Whep
   const watchStall = () => {
     lastTime = -1;
     lastProgress = Date.now();
+    isFrozen = false;
+    trackFrames();
     stallTimer = setInterval(() => {
       if (video.currentTime !== lastTime) {
         lastTime = video.currentTime;
         lastProgress = Date.now();
+        if (isFrozen) {
+          isFrozen = false;
+          onState('playing');
+        }
       } else if (Date.now() - lastProgress > STALL_MS) {
+        if (!isFrozen) {
+          isFrozen = true;
+          onState('frozen');
+        }
         scheduleRetry();
       }
-    }, 1000);
+    }, 750);
   };
 
   const connect = async () => {
@@ -103,7 +135,10 @@ export function playWhep(url: string, video: HTMLVideoElement, onState: (s: Whep
       }
       pc = next;
       pc.onconnectionstatechange = () => {
-        if (pc && ['failed', 'disconnected', 'closed'].includes(pc.connectionState)) scheduleRetry();
+        if (pc && ['failed', 'disconnected', 'closed'].includes(pc.connectionState)) {
+          onState('frozen');
+          scheduleRetry();
+        }
       };
     } catch {
       scheduleRetry();

@@ -217,3 +217,136 @@ export interface ActiveFault {
   until: number | null;
   value?: number;
 }
+
+/* ============================================================================
+ * Live Incident Response Protocol Extensions
+ * ============================================================================ */
+
+export type ParticipantRole = 'commander' | 'operator' | 'responder' | 'observer';
+
+export type IncidentStatus = 'active' | 'ended';
+
+export type PresenceState = 'online' | 'away' | 'left';
+
+export type FreshnessState = 'fresh' | 'delayed' | 'stale' | 'disconnected';
+
+export interface FreshnessThresholds {
+  delayedMs: number;
+  staleMs: number;
+  disconnectedMs: number;
+}
+
+export const DEFAULT_FRESHNESS_THRESHOLDS: FreshnessThresholds = {
+  delayedMs: 2500,
+  staleMs: 6000,
+  disconnectedMs: 15000,
+};
+
+export interface ParticipantLocation {
+  latitude: number;
+  longitude: number;
+  updatedAt: number;
+}
+
+export interface Participant {
+  id: string;
+  sessionId: string;
+  incidentId: string;
+  name: string;
+  role: ParticipantRole;
+  presence: PresenceState;
+  location?: ParticipantLocation;
+  joinedAt: number;
+  leftAt?: number;
+  lastSeenAt: number;
+}
+
+export type ChatChannel = 'group' | 'dm';
+
+export interface ChatMessage {
+  id: string;
+  incidentId: string;
+  channel: ChatChannel;
+  senderId: string;
+  senderName: string;
+  recipientId?: string;
+  recipientName?: string;
+  text: string;
+  clientMsgId?: string;
+  timestamp: number;
+}
+
+export type MarkerKind = 'hazard' | 'fire' | 'staging' | 'medical' | 'note';
+
+export interface MapMarker {
+  id: string;
+  incidentId: string;
+  authorId: string;
+  authorName: string;
+  kind: MarkerKind;
+  label: string;
+  note: string;
+  latitude: number;
+  longitude: number;
+  createdAt: number;
+}
+
+export type IncidentEventType =
+  | 'incident_created'
+  | 'incident_ended'
+  | 'participant_joined'
+  | 'participant_rejoined'
+  | 'participant_left'
+  | 'message_sent'
+  | 'marker_added'
+  | 'marker_deleted'
+  | 'drone_command'
+  | 'drone_alert'
+  | 'system';
+
+export interface IncidentEvent {
+  id: string;
+  incidentId: string;
+  seq: number;
+  type: IncidentEventType;
+  actorId: string;
+  actorName: string;
+  summary: string;
+  payload?: Record<string, unknown>;
+  timestamp: number;
+}
+
+export interface IncidentSummary {
+  id: string;
+  name: string;
+  description: string;
+  status: IncidentStatus;
+  creatorId: string;
+  creatorName: string;
+  createdAt: number;
+  endedAt?: number;
+  participantCount: number;
+  activeParticipantCount: number;
+  messageCount: number;
+  markerCount: number;
+  eventCount: number;
+}
+
+export interface IncidentDetail extends IncidentSummary {
+  participants: Participant[];
+  messages: ChatMessage[];
+  markers: MapMarker[];
+  events: IncidentEvent[];
+}
+
+export const INCIDENT_EVENTS = {
+  JOIN_ROOM: 'incident:join_room',
+  LEAVE_ROOM: 'incident:leave_room',
+  UPDATED: 'incident:updated',
+  PARTICIPANTS: 'incident:participants',
+  MESSAGE: 'incident:message',
+  MARKER: 'incident:marker',
+  MARKER_DELETED: 'incident:marker_deleted',
+  EVENT: 'incident:event',
+  LIST_UPDATED: 'incidents:list_updated',
+} as const;

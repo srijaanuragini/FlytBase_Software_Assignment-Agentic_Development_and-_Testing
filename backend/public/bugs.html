@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Bug Injection Console (Isolated from QA)</title>
+    <style>
+      :root { color-scheme: dark; font-family: Inter, system-ui, -apple-system, sans-serif; }
+      body { margin: 0; background: #0c1018; color: #e6edf7; padding: 24px; }
+      .wrap { max-width: 980px; margin: 0 auto; }
+      header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+      h1 { font-size: 20px; margin: 0; }
+      .warn { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.4); color: #fcd34d; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 18px; }
+      .btn { background: #1e293b; color: #e6edf7; border: 1px solid #334155; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; }
+      .btn:hover { background: #2b3a50; }
+      .btn-danger { background: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 12px; }
+      .card { background: #131a26; border: 1px solid #243044; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+      .card.active { border-color: #ef4444; box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.35); }
+      .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+      .tag { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: #1e293b; color: #93c5fd; }
+      .tag.on { background: #991b1b; color: #fee2e2; }
+      .title { font-weight: 700; font-size: 14px; }
+      .meta { font-size: 12px; color: #94a3b8; line-height: 1.45; }
+      .meta b { color: #cbd5e1; }
+      label.switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 12px; font-weight: 600; }
+      a { color: #60a5fa; text-decoration: none; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div>
+          <h1>Bug Injection Control Panel</h1>
+          <div class="meta">Isolated product fault switches for independent QA validation</div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <a href="http://localhost:4010" target="_blank">Workspace ↗</a>
+          <a href="http://localhost:4020" target="_blank">IncidentGuard ↗</a>
+          <button class="btn btn-danger" id="clear-all">Disable All Bugs</button>
+        </div>
+      </header>
+      <div class="warn">
+        <strong>Isolation guarantee:</strong> IncidentGuard (<code>:4020</code>) never calls <code>/api/admin/bugs</code> or reads any flag state. Toggle any bug below and run IncidentGuard to verify independent black-box detection.
+      </div>
+      <div class="meta" id="summary" style="margin-bottom:12px;">Loading…</div>
+      <div class="grid" id="grid"></div>
+    </div>
+    <script>
+      async function load() {
+        const res = await fetch('/api/admin/bugs');
+        const data = await res.json();
+        render(data.bugs);
+      }
+      async function toggle(id, enabled) {
+        const res = await fetch('/api/admin/bugs', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ id, enabled }),
+        });
+        const data = await res.json();
+        render(data.bugs);
+      }
+      document.getElementById('clear-all').addEventListener('click', async () => {
+        const res = await fetch('/api/admin/bugs', { method: 'DELETE' });
+        const data = await res.json();
+        render(data.bugs);
+      });
+      function render(bugs) {
+        const on = bugs.filter((b) => b.enabled).length;
+        document.getElementById('summary').textContent = on === 0 ? 'All 8 bugs disabled — clean baseline mode.' : `${on} of ${bugs.length} bugs ACTIVE.`;
+        const grid = document.getElementById('grid');
+        grid.innerHTML = bugs
+          .map(
+            (b) => `
+          <div class="card ${b.enabled ? 'active' : ''}">
+            <div class="row">
+              <div style="display:flex;gap:6px;align-items:center;">
+                <span class="tag ${b.enabled ? 'on' : ''}">${b.id}</span>
+                <span class="tag">L${b.level} · ${b.category}</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" ${b.enabled ? 'checked' : ''} data-id="${b.id}" />
+                <span>${b.enabled ? 'ACTIVE' : 'OFF'}</span>
+              </label>
+            </div>
+            <div class="title">${b.title}</div>
+            <div class="meta">${b.description}</div>
+            <div class="meta"><b>Expected:</b> ${b.expected}</div>
+            <div class="meta"><b>Faulty:</b> ${b.faulty}</div>
+            <div class="meta"><b>Trigger:</b> ${b.trigger}</div>
+          </div>`
+          )
+          .join('');
+        grid.querySelectorAll('input[type=checkbox]').forEach((el) => {
+          el.addEventListener('change', (e) => toggle(e.target.dataset.id, e.target.checked));
+        });
+      }
+      load();
+    </script>
+  </body>
+</html>

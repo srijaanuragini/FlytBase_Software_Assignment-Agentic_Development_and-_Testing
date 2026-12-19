@@ -50,7 +50,9 @@ webrtcLocalTCPAddress: :8189
 # to connect back to the Docker host on the published port 8189 instead.
 # Without this the WHEP handshake succeeds but the video stays black on
 # Docker Desktop (macOS / Windows).
-webrtcIPsFromInterfaces: false
+# Also advertise container bridge interface so Dockerized QA browsers can negotiate WebRTC directly,
+# while keeping 127.0.0.1 for Docker Desktop host browsers.
+webrtcIPsFromInterfaces: true
 webrtcAdditionalHosts: [127.0.0.1]
 webrtcICEServers2: []
 

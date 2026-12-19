@@ -25,6 +25,9 @@ services:
         - path: ./protocol/src
           target: /app/protocol/src
           action: sync+restart
+        - path: ./bug-injection
+          target: /app/bug-injection
+          action: sync+restart
         - path: ./backend/package.json
           action: rebuild
         - path: ./package-lock.json

@@ -9,6 +9,10 @@ export class RetainedStore {
     return this.byTopic.get(topic);
   }
 
+  entries(): Array<[string, unknown]> {
+    return [...this.byTopic.entries()];
+  }
+
   clear(): void {
     this.byTopic.clear();
   }

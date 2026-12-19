@@ -28,6 +28,13 @@ services:
       VIDEO_WHEP_PUBLIC_URL: ${WHEP_URL:-http://localhost:8889}
       VIDEO_AUTOSTART: ${VIDEO_AUTOSTART:-true}
       VIDEO_SAMPLE_FILES: ${VIDEO_SAMPLE_FILES:-/samples/sample-1.mp4,/samples/sample-2.mp4,/samples/sample-3.mp4,/samples/sample-4.mp4}
+      INCIDENT_DB_PATH: /app/data/incident-store.json
+      FRESHNESS_DELAYED_MS: ${FRESHNESS_DELAYED_MS:-2500}
+      FRESHNESS_STALE_MS: ${FRESHNESS_STALE_MS:-6000}
+      FRESHNESS_DISCONNECTED_MS: ${FRESHNESS_DISCONNECTED_MS:-15000}
+      ACTIVE_BUGS: ${ACTIVE_BUGS:-}
+    volumes:
+      - incident_data:/app/data
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://localhost:4000/api/health"]
       interval: 5s
@@ -83,3 +90,32 @@ services:
       MAP_TERRAIN: ${MAP_TERRAIN:-world}
       CESIUM_ION_TOKEN: ${CESIUM_ION_TOKEN:-}
     restart: unless-stopped
+
+  incidentguard:
+    build:
+      context: .
+      dockerfile: testing/Dockerfile
+    depends_on:
+      - backend
+      - frontend
+      - video
+    ports:
+      - "4020:4020"
+    environment:
+      QA_PORT: "4020"
+      APP_URL: http://localhost:4010
+      API_URL: http://localhost:4000
+      FRONTEND_HOST: frontend
+      FRONTEND_PORT: "5173"
+      BACKEND_HOST: backend
+      BACKEND_PORT: "4000"
+      VIDEO_HOST: video
+      VIDEO_WHEP_PORT: "8889"
+      VIDEO_ICE_PORT: "8189"
+    volumes:
+      - ./testing/evidence:/app/testing/evidence
+      - ./testing/reports:/app/testing/reports
+    restart: unless-stopped
+
+volumes:
+  incident_data:

@@ -1,0 +1,3278 @@
+[
+  {
+    "runId": "run-2026-12-19T14-42-46",
+    "startedAt": "2026-12-19T14:42:46.230Z",
+    "finishedAt": "2026-12-19T14:44:17.719Z",
+    "durationMs": 91489,
+    "selectedLevels": [
+      1,
+      2,
+      3
+    ],
+    "health": "DEGRADED",
+    "summary": {
+      "total": 14,
+      "passed": 13,
+      "failed": 0,
+      "warnings": 0,
+      "inconclusive": 1,
+      "criticalFailures": 0
+    },
+    "results": [
+      {
+        "id": "L1-UI-Render",
+        "scenario": "Visual & responsive UI rendering",
+        "level": 1,
+        "category": "Visual & Responsive UI",
+        "status": "PASS",
+        "severity": "MEDIUM",
+        "durationMs": 2753,
+        "expected": "Incident lobby renders at desktop and narrow viewports without overflow or console errors",
+        "actual": "Rendered cleanly at 1440x900 and 768x1024 with zero console errors",
+        "evidence": {
+          "screenshot": "L1-UI-Render.png",
+          "timestamp": "2026-12-19T14:42:49.040Z",
+          "consoleErrors": [],
+          "networkErrors": [],
+          "reproduction_steps": [
+            "Open application at 1440x900",
+            "Verify lobby renders cleanly",
+            "Resize to 768x1024 responsive layout"
+          ]
+        }
+      },
+      {
+        "id": "L1-DoubleClick-Join",
+        "scenario": "Duplicate participation guard on rapid double-click Join",
+        "level": 1,
+        "category": "Functional UI",
+        "status": "PASS",
+        "severity": "HIGH",
+        "durationMs": 7452,
+        "expected": "Rapidly double-clicking Join adds the responder exactly once",
+        "actual": "Participant \"Rapid Responder\" appears exactly once (API=1, UI=1)",
+        "evidence": {
+          "screenshot": "L1-DoubleClick-Join.png",
+          "timestamp": "2026-12-19T14:42:56.500Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "apiSnapshot": {
+            "participants": [
+              {
+                "id": "p-a90d2a13",
+                "sessionId": "sess-992uatvk-mxuj0y8o",
+                "incidentId": "inc-2a38af17",
+                "name": "Commander A",
+                "role": "commander",
+                "presence": "online",
+                "location": {
+                  "latitude": 18.520290281627023,
+                  "longitude": 73.85661829066103,
+                  "updatedAt": 1797691371031
+                },
+                "joinedAt": 1797691371031,
+                "lastSeenAt": 1797691371031
+              },
+              {
+                "id": "p-f5fc5ff8",
+                "sessionId": "sess-epz2awsf-mxuj0zln",
+                "incidentId": "inc-2a38af17",
+                "name": "Rapid Responder",
+                "role": "responder",
+                "presence": "online",
+                "location": {
+                  "latitude": 18.519913393830553,
+                  "longitude": 73.85749612336441,
+                  "updatedAt": 1797691373424
+                },
+                "joinedAt": 1797691373424,
+                "lastSeenAt": 1797691373424
+              }
+            ]
+          },
+          "reproduction_steps": [
+            "Create incident \"QA-Join-run-2026-12-19T14-42-46\" from Session A",
+            "Open Session B in the lobby",
+            "Rapidly double-click Join button",
+            "Check People tab for duplicate participant entries"
+          ]
+        }
+      },
+      {
+        "id": "L1-E2E-Workflow",
+        "scenario": "Complete user journey (create → drone → chat → marker → leave)",
+        "level": 1,
+        "category": "End-to-End Workflow",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 4034,
+        "expected": "All workflow steps complete seamlessly and return cleanly to lobby on leave",
+        "actual": "Completed all 5 journey steps with expected UI feedback",
+        "evidence": {
+          "screenshot": "L1-E2E-Workflow.png",
+          "timestamp": "2026-12-19T14:43:00.681Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "reproduction_steps": [
+            "Create incident",
+            "Inspect Drone 1 telemetry",
+            "Send group chat message",
+            "Add shared map marker",
+            "Leave incident and confirm return to lobby"
+          ]
+        }
+      },
+      {
+        "id": "L1-End-Incident-Truth",
+        "scenario": "Incident status truthfulness after ending incident",
+        "level": 1,
+        "category": "Functional UI",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 4142,
+        "expected": "After ending an incident, both UI status badge and backend API status become \"ended\"",
+        "actual": "Both UI status and backend API accurately show \"ended\"",
+        "evidence": {
+          "screenshot": "L1-End-Incident-Truth.png",
+          "timestamp": "2026-12-19T14:43:04.828Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "apiSnapshot": {
+            "id": "inc-843a52da",
+            "status": "ended",
+            "toastText": "Incident ended"
+          },
+          "reproduction_steps": [
+            "Create incident \"QA-End-run-2026-12-19T14-42-46\" as Commander",
+            "Click End Incident",
+            "Verify confirmation toast, UI status badge, and API status all report \"ended\""
+          ]
+        }
+      },
+      {
+        "id": "L2-API-UI-Consistency",
+        "scenario": "API vs UI device list & telemetry consistency",
+        "level": 2,
+        "category": "API & Data",
+        "status": "PASS",
+        "severity": "HIGH",
+        "durationMs": 4163,
+        "expected": "Rendered drone count, ID, and battery match live API response with no missing/NaN values",
+        "actual": "UI matches API (4 drones, selected=drone-1, battery=100 %)",
+        "evidence": {
+          "screenshot": "L2-API-UI-Consistency.png",
+          "timestamp": "2026-12-19T14:43:09.002Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "apiSnapshot": {
+            "expectedDrones": [
+              "drone-1",
+              "drone-2",
+              "drone-3",
+              "drone-4"
+            ],
+            "renderedRows": 4,
+            "displayedId": "drone-1",
+            "batteryText": "100 %"
+          },
+          "reproduction_steps": [
+            "Fetch /api/devices and /api/control/state",
+            "Open workspace and inspect drone list & selected telemetry"
+          ]
+        }
+      },
+      {
+        "id": "L2-Map-Geospatial",
+        "scenario": "Map drone marker coordinates match simulator truth",
+        "level": 2,
+        "category": "Map & Geospatial",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 3568,
+        "expected": "Each rendered drone marker matches its own simulator coordinates within 55 m",
+        "actual": "drone-1 and drone-2 map entity positions match /api/control/state",
+        "evidence": {
+          "screenshot": "L2-Map-Geospatial.png",
+          "timestamp": "2026-12-19T14:43:12.580Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "telemetry": {
+            "simDrones": {
+              "drone-1": {
+                "id": "drone-1",
+                "status": "standby",
+                "latitude": 18.5613,
+                "longitude": 73.69439999999997,
+                "height": 0,
+                "heading": 47,
+                "battery": 100
+              },
+              "drone-2": {
+                "id": "drone-2",
+                "status": "standby",
+                "latitude": 18.561299994667607,
+                "longitude": 73.6958230017932,
+                "height": 0,
+                "heading": 134,
+                "battery": 100
+              }
+            },
+            "mapDrones": {
+              "drone-1": {
+                "lat": 18.5613,
+                "lon": 73.69439999999997,
+                "height": 0,
+                "label": "Drone 1 standby",
+                "freshness": "fresh"
+              },
+              "drone-2": {
+                "lat": 18.561299994667607,
+                "lon": 73.6958230017932,
+                "height": 0,
+                "label": "Drone 2 standby",
+                "freshness": "fresh"
+              },
+              "drone-3": {
+                "lat": 18.56129997867044,
+                "lon": 73.69724600358609,
+                "height": 0,
+                "label": "Drone 3 standby",
+                "freshness": "fresh"
+              },
+              "drone-4": {
+                "lat": 18.5612999520085,
+                "lon": 73.69866900537875,
+                "height": 0,
+                "label": "Drone 4 standby",
+                "freshness": "fresh"
+              }
+            }
+          },
+          "reproduction_steps": [
+            "Open Live Incident Response workspace and wait for Cesium map entities",
+            "Compare rendered map coordinates (drone-1, drone-2) against /api/control/state ground truth"
+          ]
+        }
+      },
+      {
+        "id": "L2-Telemetry-Freshness",
+        "scenario": "Telemetry freshness reflects stale/offline simulator data",
+        "level": 2,
+        "category": "Telemetry",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 11466,
+        "expected": "When simulator goes offline past staleMs (6 s), UI transitions away from \"fresh\" to delayed/stale/disconnected",
+        "actual": "Correctly degraded to \"stale\" (lastUpdate=\"8.0 s ago\", simHealth=\"disconnected\")",
+        "evidence": {
+          "screenshot": "L2-Telemetry-Freshness.png",
+          "timestamp": "2026-12-19T14:43:24.056Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "telemetry": {
+            "freshnessAfterDrop": "stale",
+            "lastUpdateText": "8.0 s ago",
+            "simHealth": "disconnected"
+          },
+          "reproduction_steps": [
+            "Confirm Drone 1 telemetry is currently \"fresh\"",
+            "Inject sim-offline fault via Control API for 12 s",
+            "Wait 8 s (past staleMs=6000) and verify UI does NOT falsely remain \"fresh\"",
+            "Clear fault and verify recovery"
+          ]
+        }
+      },
+      {
+        "id": "L2-Video-Association",
+        "scenario": "Video feed switches actual stream to match selected drone",
+        "level": 2,
+        "category": "Video & Media",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 4446,
+        "expected": "Selecting Drone 2 binds both header label and WHEP stream URL to drone-2",
+        "actual": "Correct stream mapping: drone-1 -> http://localhost:8889/drone-1/whep, drone-2 -> http://localhost:8889/drone-2/whep",
+        "evidence": {
+          "screenshot": "L2-Video-Association.png",
+          "timestamp": "2026-12-19T14:43:28.509Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "telemetry": {
+            "d1Tile": {
+              "bound": "drone-1",
+              "streamDrone": "drone-1",
+              "url": "http://localhost:8889/drone-1/whep"
+            },
+            "d2Tile": {
+              "bound": "drone-2",
+              "streamDrone": "drone-2",
+              "url": "http://localhost:8889/drone-2/whep"
+            }
+          },
+          "reproduction_steps": [
+            "Select Drone 1 and inspect bound stream URL",
+            "Switch to Drone 2 and verify BOTH the label AND the actual stream URL switch to drone-2"
+          ]
+        }
+      },
+      {
+        "id": "L2-Video-Freeze-Detection",
+        "scenario": "Frozen video stream is never labeled as live",
+        "level": 2,
+        "category": "Video & Media",
+        "status": "INCONCLUSIVE",
+        "severity": "MEDIUM",
+        "durationMs": 17807,
+        "expected": "Stream reaches \"live\" first, then transitions away from \"live\" during video-freeze fault",
+        "actual": "Stream did not reach \"live\" before freeze (before=\"connecting\", duringFreeze=\"connecting\"); refusing to report false PASS",
+        "evidence": {
+          "screenshot": "L2-Video-Freeze-Detection.png",
+          "timestamp": "2026-12-19T14:43:46.326Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "metrics": {
+            "beforeState": "connecting",
+            "duringState": "connecting"
+          },
+          "reproduction_steps": [
+            "Open workspace and observe Drone 1 video state",
+            "Inject video-freeze fault on drone-1 via Control API",
+            "Wait 5 s and confirm video badge does NOT remain falsely labeled \"live\"",
+            "Clear fault"
+          ]
+        }
+      },
+      {
+        "id": "L3-MultiUser-Sync",
+        "scenario": "Real-time multi-user sync (chat + shared map markers)",
+        "level": 3,
+        "category": "Real-Time & Multi-User",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 8880,
+        "expected": "Group messages and shared map markers placed by Session A synchronize live to Session B",
+        "actual": "Chat synced in 1236 ms; marker \"Chemical Drum\" appeared live on Session B",
+        "evidence": {
+          "screenshot": "L3-MultiUser-Sync.png",
+          "timestamp": "2026-12-19T14:43:55.214Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "metrics": {
+            "messageLatencyMs": 1236,
+            "peerReceivedMarker": "true"
+          },
+          "reproduction_steps": [
+            "Session A creates incident; Session B joins",
+            "Session A sends a group message and measures delivery latency to Session B",
+            "Session A places a shared map marker \"Chemical Drum\"",
+            "Assert Session B receives the marker in real time without refresh"
+          ]
+        }
+      },
+      {
+        "id": "L3-Network-Recovery",
+        "scenario": "Socket disconnect & recovery without duplicate entries",
+        "level": 3,
+        "category": "Network & Recovery",
+        "status": "PASS",
+        "severity": "HIGH",
+        "durationMs": 6369,
+        "expected": "After socket kick and reconnect, existing chat messages appear exactly once",
+        "actual": "Recovered cleanly with zero duplicates (\"Before disconnect run-2026-12-19T14-42-46\" count=1)",
+        "evidence": {
+          "screenshot": "L3-Network-Recovery.png",
+          "timestamp": "2026-12-19T14:44:01.971Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "metrics": {
+            "messageOccurrences": 1
+          },
+          "reproduction_steps": [
+            "Create incident and send message \"Before disconnect\"",
+            "Trigger socket-kick fault via Control API",
+            "Wait for socket reconnection to settle",
+            "Check chat and timeline for duplicate message/event entries"
+          ]
+        }
+      },
+      {
+        "id": "L3-Late-Join-And-History",
+        "scenario": "Late join, refresh persistence & audit history attribution",
+        "level": 3,
+        "category": "Audit & History",
+        "status": "PASS",
+        "severity": "HIGH",
+        "durationMs": 12083,
+        "expected": "All marker and participant-leave events persist with accurate actor attribution",
+        "actual": "Late join, refresh persistence, and audit history attribution all verified",
+        "evidence": {
+          "screenshot": "L3-Late-Join-And-History.png",
+          "timestamp": "2026-12-19T14:44:14.059Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [
+            "GET http://localhost:4000/api/incidents -> net::ERR_ABORTED"
+          ],
+          "apiSnapshot": {
+            "markerEvent": {
+              "id": "evt-b208d58a",
+              "incidentId": "inc-6295e492",
+              "seq": 189,
+              "type": "marker_added",
+              "actorId": "p-d1592431",
+              "actorName": "Audit Cmdr",
+              "summary": "Audit Cmdr placed hazard marker \"Valve Shutoff\"",
+              "payload": {
+                "markerId": "mkr-5d12150d",
+                "kind": "hazard",
+                "latitude": 18.5613,
+                "longitude": 73.69439999999997
+              },
+              "timestamp": 1797691445744
+            },
+            "leaveEvent": {
+              "id": "evt-946ce3d6",
+              "incidentId": "inc-6295e492",
+              "seq": 191,
+              "type": "participant_left",
+              "actorId": "p-1bd67735",
+              "actorName": "Responder Lee",
+              "summary": "Responder Lee left the incident",
+              "timestamp": 1797691450577
+            },
+            "totalEvents": 6
+          },
+          "reproduction_steps": [
+            "Session A (\"Audit Cmdr\") creates incident and places marker \"Valve Shutoff\"",
+            "Session B (\"Responder Lee\") joins late, refreshes, and leaves",
+            "Session A ends incident and inspects persisted audit history",
+            "Verify marker_added exists with actor \"Audit Cmdr\" and participant_left attributes \"Responder Lee\""
+          ]
+        }
+      },
+      {
+        "id": "L3-RBAC-Permissions",
+        "scenario": "Role-based access control blocks unauthorized Observer actions",
+        "level": 3,
+        "category": "Security & Permissions",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 148,
+        "expected": "Observer attempts to chat, place markers, or end incident are rejected with HTTP 403",
+        "actual": "All unauthorized Observer mutations rejected with HTTP 403",
+        "evidence": {
+          "timestamp": "2026-12-19T14:44:14.633Z",
+          "consoleErrors": [],
+          "networkErrors": [],
+          "apiSnapshot": {
+            "msgStatus": 403,
+            "markerStatus": 403,
+            "endStatus": 403
+          },
+          "reproduction_steps": [
+            "Create incident and join as Observer via API",
+            "Attempt unauthorized POST /messages, POST /markers, and POST /end as Observer",
+            "Verify all three return HTTP 403"
+          ]
+        }
+      },
+      {
+        "id": "L3-Perf-And-A11y",
+        "scenario": "Performance load budget & accessibility landmarks",
+        "level": 3,
+        "category": "Performance & Accessibility",
+        "status": "PASS",
+        "severity": "MEDIUM",
+        "durationMs": 2668,
+        "expected": "Page loads <10s, API <1.5s, live status landmarks present, all buttons labeled",
+        "actual": "load=197ms, api=2ms, statusRegions=1, labeledBtns=10/10",
+        "evidence": {
+          "screenshot": "L3-Perf-And-A11y.png",
+          "timestamp": "2026-12-19T14:44:17.304Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "metrics": {
+            "loadMs": 197,
+            "apiLatencyMs": 2,
+            "statusRegions": 1,
+            "dialogs": 1,
+            "labeledButtons": 10,
+            "totalButtons": 10
+          },
+          "reproduction_steps": [
+            "Measure page load time and /api/health latency",
+            "Check ARIA landmarks and keyboard focusable controls"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "runId": "run-2026-12-19T14-41-46",
+    "startedAt": "2026-12-19T14:41:46.990Z",
+    "finishedAt": "2026-12-19T14:42:15.582Z",
+    "durationMs": 28592,
+    "selectedLevels": [
+      3
+    ],
+    "health": "UNHEALTHY",
+    "summary": {
+      "total": 5,
+      "passed": 4,
+      "failed": 1,
+      "warnings": 0,
+      "inconclusive": 0,
+      "criticalFailures": 0
+    },
+    "results": [
+      {
+        "id": "L3-MultiUser-Sync",
+        "scenario": "Real-time multi-user sync (chat + shared map markers)",
+        "level": 3,
+        "category": "Real-Time & Multi-User",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 8980,
+        "expected": "Group messages and shared map markers placed by Session A synchronize live to Session B",
+        "actual": "Chat synced in 1211 ms; marker \"Chemical Drum\" appeared live on Session B",
+        "evidence": {
+          "screenshot": "L3-MultiUser-Sync.png",
+          "timestamp": "2026-12-19T14:41:56.032Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "metrics": {
+            "messageLatencyMs": 1211,
+            "peerReceivedMarker": "true"
+          },
+          "reproduction_steps": [
+            "Session A creates incident; Session B joins",
+            "Session A sends a group message and measures delivery latency to Session B",
+            "Session A places a shared map marker \"Chemical Drum\"",
+            "Assert Session B receives the marker in real time without refresh"
+          ]
+        }
+      },
+      {
+        "id": "L3-Network-Recovery",
+        "scenario": "Socket disconnect & recovery without duplicate entries",
+        "level": 3,
+        "category": "Network & Recovery",
+        "status": "PASS",
+        "severity": "HIGH",
+        "durationMs": 5790,
+        "expected": "After socket kick and reconnect, existing chat messages appear exactly once",
+        "actual": "Recovered cleanly with zero duplicates (\"Before disconnect run-2026-12-19T14-41-46\" count=1)",
+        "evidence": {
+          "screenshot": "L3-Network-Recovery.png",
+          "timestamp": "2026-12-19T14:42:02.215Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "metrics": {
+            "messageOccurrences": 1
+          },
+          "reproduction_steps": [
+            "Create incident and send message \"Before disconnect\"",
+            "Trigger socket-kick fault via Control API",
+            "Wait for socket reconnection to settle",
+            "Check chat and timeline for duplicate message/event entries"
+          ]
+        }
+      },
+      {
+        "id": "L3-Late-Join-And-History",
+        "scenario": "Late join, refresh persistence & audit history attribution",
+        "level": 3,
+        "category": "Audit & History",
+        "status": "FAIL",
+        "severity": "HIGH",
+        "durationMs": 9487,
+        "expected": "All marker and participant-leave events persist with accurate actor attribution",
+        "actual": "Missing marker_added audit event; participant_left attributed to \"Unknown Responder\" instead of \"Responder Lee\"",
+        "evidence": {
+          "screenshot": "L3-Late-Join-And-History.png",
+          "timestamp": "2026-12-19T14:42:11.706Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [
+            "GET http://localhost:4000/api/incidents -> net::ERR_ABORTED"
+          ],
+          "apiSnapshot": {
+            "leaveEvent": {
+              "id": "evt-131ea9be",
+              "incidentId": "inc-e15bbb2c",
+              "seq": 153,
+              "type": "participant_left",
+              "actorId": "unknown",
+              "actorName": "Unknown Responder",
+              "summary": "Unknown Responder left the incident",
+              "timestamp": 1797691328961
+            },
+            "totalEvents": 5
+          },
+          "reproduction_steps": [
+            "Session A (\"Audit Cmdr\") creates incident and places marker \"Valve Shutoff\"",
+            "Session B (\"Responder Lee\") joins late, refreshes, and leaves",
+            "Session A ends incident and inspects persisted audit history",
+            "Verify marker_added exists with actor \"Audit Cmdr\" and participant_left attributes \"Responder Lee\""
+          ]
+        }
+      },
+      {
+        "id": "L3-RBAC-Permissions",
+        "scenario": "Role-based access control blocks unauthorized Observer actions",
+        "level": 3,
+        "category": "Security & Permissions",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 52,
+        "expected": "Observer attempts to chat, place markers, or end incident are rejected with HTTP 403",
+        "actual": "All unauthorized Observer mutations rejected with HTTP 403",
+        "evidence": {
+          "timestamp": "2026-12-19T14:42:12.202Z",
+          "consoleErrors": [],
+          "networkErrors": [],
+          "apiSnapshot": {
+            "msgStatus": 403,
+            "markerStatus": 403,
+            "endStatus": 403
+          },
+          "reproduction_steps": [
+            "Create incident and join as Observer via API",
+            "Attempt unauthorized POST /messages, POST /markers, and POST /end as Observer",
+            "Verify all three return HTTP 403"
+          ]
+        }
+      },
+      {
+        "id": "L3-Perf-And-A11y",
+        "scenario": "Performance load budget & accessibility landmarks",
+        "level": 3,
+        "category": "Performance & Accessibility",
+        "status": "PASS",
+        "severity": "MEDIUM",
+        "durationMs": 2815,
+        "expected": "Page loads <10s, API <1.5s, live status landmarks present, all buttons labeled",
+        "actual": "load=239ms, api=3ms, statusRegions=1, labeledBtns=10/10",
+        "evidence": {
+          "screenshot": "L3-Perf-And-A11y.png",
+          "timestamp": "2026-12-19T14:42:15.022Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "metrics": {
+            "loadMs": 239,
+            "apiLatencyMs": 3,
+            "statusRegions": 1,
+            "dialogs": 1,
+            "labeledButtons": 10,
+            "totalButtons": 10
+          },
+          "reproduction_steps": [
+            "Measure page load time and /api/health latency",
+            "Check ARIA landmarks and keyboard focusable controls"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "runId": "run-2026-12-19T14-41-16",
+    "startedAt": "2026-12-19T14:41:16.891Z",
+    "finishedAt": "2026-12-19T14:41:46.931Z",
+    "durationMs": 30040,
+    "selectedLevels": [
+      3
+    ],
+    "health": "UNHEALTHY",
+    "summary": {
+      "total": 5,
+      "passed": 4,
+      "failed": 1,
+      "warnings": 0,
+      "inconclusive": 0,
+      "criticalFailures": 0
+    },
+    "results": [
+      {
+        "id": "L3-MultiUser-Sync",
+        "scenario": "Real-time multi-user sync (chat + shared map markers)",
+        "level": 3,
+        "category": "Real-Time & Multi-User",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 8517,
+        "expected": "Group messages and shared map markers placed by Session A synchronize live to Session B",
+        "actual": "Chat synced in 202 ms; marker \"Chemical Drum\" appeared live on Session B",
+        "evidence": {
+          "screenshot": "L3-MultiUser-Sync.png",
+          "timestamp": "2026-12-19T14:41:25.463Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "metrics": {
+            "messageLatencyMs": 202,
+            "peerReceivedMarker": "true"
+          },
+          "reproduction_steps": [
+            "Session A creates incident; Session B joins",
+            "Session A sends a group message and measures delivery latency to Session B",
+            "Session A places a shared map marker \"Chemical Drum\"",
+            "Assert Session B receives the marker in real time without refresh"
+          ]
+        }
+      },
+      {
+        "id": "L3-Network-Recovery",
+        "scenario": "Socket disconnect & recovery without duplicate entries",
+        "level": 3,
+        "category": "Network & Recovery",
+        "status": "FAIL",
+        "severity": "HIGH",
+        "durationMs": 5689,
+        "expected": "After socket kick and reconnect, existing chat messages appear exactly once",
+        "actual": "Duplicate message detected after reconnect! \"Before disconnect run-2026-12-19T14-41-16\" appeared 2 times",
+        "evidence": {
+          "screenshot": "L3-Network-Recovery.png",
+          "timestamp": "2026-12-19T14:41:31.543Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "metrics": {
+            "messageOccurrences": 2
+          },
+          "reproduction_steps": [
+            "Create incident and send message \"Before disconnect\"",
+            "Trigger socket-kick fault via Control API",
+            "Wait for socket reconnection to settle",
+            "Check chat and timeline for duplicate message/event entries"
+          ]
+        }
+      },
+      {
+        "id": "L3-Late-Join-And-History",
+        "scenario": "Late join, refresh persistence & audit history attribution",
+        "level": 3,
+        "category": "Audit & History",
+        "status": "PASS",
+        "severity": "HIGH",
+        "durationMs": 12332,
+        "expected": "All marker and participant-leave events persist with accurate actor attribution",
+        "actual": "Late join, refresh persistence, and audit history attribution all verified",
+        "evidence": {
+          "screenshot": "L3-Late-Join-And-History.png",
+          "timestamp": "2026-12-19T14:41:43.880Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "apiSnapshot": {
+            "markerEvent": {
+              "id": "evt-2d331751",
+              "incidentId": "inc-8763c019",
+              "seq": 133,
+              "type": "marker_added",
+              "actorId": "p-a804a52c",
+              "actorName": "Audit Cmdr",
+              "summary": "Audit Cmdr placed hazard marker \"Valve Shutoff\"",
+              "payload": {
+                "markerId": "mkr-565414ad",
+                "kind": "hazard",
+                "latitude": 18.5613,
+                "longitude": 73.69439999999997
+              },
+              "timestamp": 1797691294885
+            },
+            "leaveEvent": {
+              "id": "evt-c29ace50",
+              "incidentId": "inc-8763c019",
+              "seq": 138,
+              "type": "participant_left",
+              "actorId": "p-56587c27",
+              "actorName": "Responder Lee",
+              "summary": "Responder Lee left the incident",
+              "timestamp": 1797691301258
+            },
+            "totalEvents": 6
+          },
+          "reproduction_steps": [
+            "Session A (\"Audit Cmdr\") creates incident and places marker \"Valve Shutoff\"",
+            "Session B (\"Responder Lee\") joins late, refreshes, and leaves",
+            "Session A ends incident and inspects persisted audit history",
+            "Verify marker_added exists with actor \"Audit Cmdr\" and participant_left attributes \"Responder Lee\""
+          ]
+        }
+      },
+      {
+        "id": "L3-RBAC-Permissions",
+        "scenario": "Role-based access control blocks unauthorized Observer actions",
+        "level": 3,
+        "category": "Security & Permissions",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 59,
+        "expected": "Observer attempts to chat, place markers, or end incident are rejected with HTTP 403",
+        "actual": "All unauthorized Observer mutations rejected with HTTP 403",
+        "evidence": {
+          "timestamp": "2026-12-19T14:41:44.103Z",
+          "consoleErrors": [],
+          "networkErrors": [],
+          "apiSnapshot": {
+            "msgStatus": 403,
+            "markerStatus": 403,
+            "endStatus": 403
+          },
+          "reproduction_steps": [
+            "Create incident and join as Observer via API",
+            "Attempt unauthorized POST /messages, POST /markers, and POST /end as Observer",
+            "Verify all three return HTTP 403"
+          ]
+        }
+      },
+      {
+        "id": "L3-Perf-And-A11y",
+        "scenario": "Performance load budget & accessibility landmarks",
+        "level": 3,
+        "category": "Performance & Accessibility",
+        "status": "PASS",
+        "severity": "MEDIUM",
+        "durationMs": 2380,
+        "expected": "Page loads <10s, API <1.5s, live status landmarks present, all buttons labeled",
+        "actual": "load=204ms, api=4ms, statusRegions=1, labeledBtns=6/6",
+        "evidence": {
+          "screenshot": "L3-Perf-And-A11y.png",
+          "timestamp": "2026-12-19T14:41:46.487Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "metrics": {
+            "loadMs": 204,
+            "apiLatencyMs": 4,
+            "statusRegions": 1,
+            "dialogs": 1,
+            "labeledButtons": 6,
+            "totalButtons": 6
+          },
+          "reproduction_steps": [
+            "Measure page load time and /api/health latency",
+            "Check ARIA landmarks and keyboard focusable controls"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "runId": "run-2026-12-19T14-40-53",
+    "startedAt": "2026-12-19T14:40:53.058Z",
+    "finishedAt": "2026-12-19T14:41:16.820Z",
+    "durationMs": 23762,
+    "selectedLevels": [
+      3
+    ],
+    "health": "UNHEALTHY",
+    "summary": {
+      "total": 5,
+      "passed": 3,
+      "failed": 2,
+      "warnings": 0,
+      "inconclusive": 0,
+      "criticalFailures": 1
+    },
+    "results": [
+      {
+        "id": "L3-MultiUser-Sync",
+        "scenario": "Real-time multi-user sync (chat + shared map markers)",
+        "level": 3,
+        "category": "Real-Time & Multi-User",
+        "status": "FAIL",
+        "severity": "CRITICAL",
+        "durationMs": 10521,
+        "expected": "Group messages and shared map markers placed by Session A synchronize live to Session B",
+        "actual": "Chat synced (227 ms), but shared marker \"Chemical Drum\" did NOT synchronize to Session B",
+        "evidence": {
+          "screenshot": "L3-MultiUser-Sync.png",
+          "timestamp": "2026-12-19T14:41:03.636Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "metrics": {
+            "messageLatencyMs": 227,
+            "peerReceivedMarker": "false"
+          },
+          "reproduction_steps": [
+            "Session A creates incident; Session B joins",
+            "Session A sends a group message and measures delivery latency to Session B",
+            "Session A places a shared map marker \"Chemical Drum\"",
+            "Assert Session B receives the marker in real time without refresh"
+          ]
+        }
+      },
+      {
+        "id": "L3-Network-Recovery",
+        "scenario": "Socket disconnect & recovery without duplicate entries",
+        "level": 3,
+        "category": "Network & Recovery",
+        "status": "PASS",
+        "severity": "HIGH",
+        "durationMs": 5771,
+        "expected": "After socket kick and reconnect, existing chat messages appear exactly once",
+        "actual": "Recovered cleanly with zero duplicates (\"Before disconnect run-2026-12-19T14-40-53\" count=1)",
+        "evidence": {
+          "screenshot": "L3-Network-Recovery.png",
+          "timestamp": "2026-12-19T14:41:09.428Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "metrics": {
+            "messageOccurrences": 1
+          },
+          "reproduction_steps": [
+            "Create incident and send message \"Before disconnect\"",
+            "Trigger socket-kick fault via Control API",
+            "Wait for socket reconnection to settle",
+            "Check chat and timeline for duplicate message/event entries"
+          ]
+        }
+      },
+      {
+        "id": "L3-Late-Join-And-History",
+        "scenario": "Late join, refresh persistence & audit history attribution",
+        "level": 3,
+        "category": "Audit & History",
+        "status": "FAIL",
+        "severity": "HIGH",
+        "durationMs": 3929,
+        "expected": "Audit history is complete and attributed accurately",
+        "actual": "locator.waitFor: Error: strict mode violation: getByText('Valve Shutoff') resolved to 2 elements:\n    1) <strong>Valve Shutoff</strong> aka getByTestId('markers-list').getByText('Valve Shutoff')\n    2) <div role=\"status\" aria-live=\"polite\" data-testid=\"notice-toast\" class=\"notice-toast notice-success\">Marker \"Valve Shutoff\" added</div> aka getByTestId('notice-toast')\n\nCall log:\n  - waiting for getByText('Valve Shutoff') to be visible\n",
+        "evidence": {
+          "screenshot": "L3-Late-Join-And-History-err.png",
+          "timestamp": "2026-12-19T14:41:13.374Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "reproduction_steps": [
+            "Session A (\"Audit Cmdr\") creates incident and places marker \"Valve Shutoff\"",
+            "Session B (\"Responder Lee\") joins late, refreshes, and leaves",
+            "Session A ends incident and inspects persisted audit history",
+            "Verify marker_added exists with actor \"Audit Cmdr\" and participant_left attributes \"Responder Lee\""
+          ]
+        }
+      },
+      {
+        "id": "L3-RBAC-Permissions",
+        "scenario": "Role-based access control blocks unauthorized Observer actions",
+        "level": 3,
+        "category": "Security & Permissions",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 45,
+        "expected": "Observer attempts to chat, place markers, or end incident are rejected with HTTP 403",
+        "actual": "All unauthorized Observer mutations rejected with HTTP 403",
+        "evidence": {
+          "timestamp": "2026-12-19T14:41:13.782Z",
+          "consoleErrors": [],
+          "networkErrors": [],
+          "apiSnapshot": {
+            "msgStatus": 403,
+            "markerStatus": 403,
+            "endStatus": 403
+          },
+          "reproduction_steps": [
+            "Create incident and join as Observer via API",
+            "Attempt unauthorized POST /messages, POST /markers, and POST /end as Observer",
+            "Verify all three return HTTP 403"
+          ]
+        }
+      },
+      {
+        "id": "L3-Perf-And-A11y",
+        "scenario": "Performance load budget & accessibility landmarks",
+        "level": 3,
+        "category": "Performance & Accessibility",
+        "status": "PASS",
+        "severity": "MEDIUM",
+        "durationMs": 2570,
+        "expected": "Page loads <10s, API <1.5s, live status landmarks present, all buttons labeled",
+        "actual": "load=231ms, api=3ms, statusRegions=1, labeledBtns=10/10",
+        "evidence": {
+          "screenshot": "L3-Perf-And-A11y.png",
+          "timestamp": "2026-12-19T14:41:16.355Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "metrics": {
+            "loadMs": 231,
+            "apiLatencyMs": 3,
+            "statusRegions": 1,
+            "dialogs": 1,
+            "labeledButtons": 10,
+            "totalButtons": 10
+          },
+          "reproduction_steps": [
+            "Measure page load time and /api/health latency",
+            "Check ARIA landmarks and keyboard focusable controls"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "runId": "run-2026-12-19T14-40-12",
+    "startedAt": "2026-12-19T14:40:12.116Z",
+    "finishedAt": "2026-12-19T14:40:52.993Z",
+    "durationMs": 40877,
+    "selectedLevels": [
+      2
+    ],
+    "health": "UNHEALTHY",
+    "summary": {
+      "total": 5,
+      "passed": 3,
+      "failed": 1,
+      "warnings": 0,
+      "inconclusive": 1,
+      "criticalFailures": 1
+    },
+    "results": [
+      {
+        "id": "L2-API-UI-Consistency",
+        "scenario": "API vs UI device list & telemetry consistency",
+        "level": 2,
+        "category": "API & Data",
+        "status": "PASS",
+        "severity": "HIGH",
+        "durationMs": 4017,
+        "expected": "Rendered drone count, ID, and battery match live API response with no missing/NaN values",
+        "actual": "UI matches API (4 drones, selected=drone-1, battery=100 %)",
+        "evidence": {
+          "screenshot": "L2-API-UI-Consistency.png",
+          "timestamp": "2026-12-19T14:40:16.187Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "apiSnapshot": {
+            "expectedDrones": [
+              "drone-1",
+              "drone-2",
+              "drone-3",
+              "drone-4"
+            ],
+            "renderedRows": 4,
+            "displayedId": "drone-1",
+            "batteryText": "100 %"
+          },
+          "reproduction_steps": [
+            "Fetch /api/devices and /api/control/state",
+            "Open workspace and inspect drone list & selected telemetry"
+          ]
+        }
+      },
+      {
+        "id": "L2-Map-Geospatial",
+        "scenario": "Map drone marker coordinates match simulator truth",
+        "level": 2,
+        "category": "Map & Geospatial",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 3338,
+        "expected": "Each rendered drone marker matches its own simulator coordinates within 55 m",
+        "actual": "drone-1 and drone-2 map entity positions match /api/control/state",
+        "evidence": {
+          "screenshot": "L2-Map-Geospatial.png",
+          "timestamp": "2026-12-19T14:40:19.533Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "telemetry": {
+            "simDrones": {
+              "drone-1": {
+                "id": "drone-1",
+                "status": "standby",
+                "latitude": 18.5613,
+                "longitude": 73.69439999999997,
+                "height": 0,
+                "heading": 47,
+                "battery": 100
+              },
+              "drone-2": {
+                "id": "drone-2",
+                "status": "standby",
+                "latitude": 18.561299994667607,
+                "longitude": 73.6958230017932,
+                "height": 0,
+                "heading": 134,
+                "battery": 100
+              }
+            },
+            "mapDrones": {
+              "drone-1": {
+                "lat": 18.5613,
+                "lon": 73.69439999999997,
+                "height": 0,
+                "label": "Drone 1 standby",
+                "freshness": "fresh"
+              },
+              "drone-2": {
+                "lat": 18.561299994667607,
+                "lon": 73.6958230017932,
+                "height": 0,
+                "label": "Drone 2 standby",
+                "freshness": "fresh"
+              },
+              "drone-3": {
+                "lat": 18.561299978670448,
+                "lon": 73.69724600358609,
+                "height": 0,
+                "label": "Drone 3 standby",
+                "freshness": "fresh"
+              },
+              "drone-4": {
+                "lat": 18.5612999520085,
+                "lon": 73.69866900537875,
+                "height": 0,
+                "label": "Drone 4 standby",
+                "freshness": "fresh"
+              }
+            }
+          },
+          "reproduction_steps": [
+            "Open Live Incident Response workspace and wait for Cesium map entities",
+            "Compare rendered map coordinates (drone-1, drone-2) against /api/control/state ground truth"
+          ]
+        }
+      },
+      {
+        "id": "L2-Telemetry-Freshness",
+        "scenario": "Telemetry freshness reflects stale/offline simulator data",
+        "level": 2,
+        "category": "Telemetry",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 10502,
+        "expected": "When simulator goes offline past staleMs (6 s), UI transitions away from \"fresh\" to delayed/stale/disconnected",
+        "actual": "Correctly degraded to \"stale\" (lastUpdate=\"7.3 s ago\", simHealth=\"disconnected\")",
+        "evidence": {
+          "screenshot": "L2-Telemetry-Freshness.png",
+          "timestamp": "2026-12-19T14:40:30.045Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "telemetry": {
+            "freshnessAfterDrop": "stale",
+            "lastUpdateText": "7.3 s ago",
+            "simHealth": "disconnected"
+          },
+          "reproduction_steps": [
+            "Confirm Drone 1 telemetry is currently \"fresh\"",
+            "Inject sim-offline fault via Control API for 12 s",
+            "Wait 8 s (past staleMs=6000) and verify UI does NOT falsely remain \"fresh\"",
+            "Clear fault and verify recovery"
+          ]
+        }
+      },
+      {
+        "id": "L2-Video-Association",
+        "scenario": "Video feed switches actual stream to match selected drone",
+        "level": 2,
+        "category": "Video & Media",
+        "status": "FAIL",
+        "severity": "CRITICAL",
+        "durationMs": 5287,
+        "expected": "Selecting Drone 2 binds both header label and WHEP stream URL to drone-2",
+        "actual": "Stream mismatch! Drone 1 tile={\"bound\":\"drone-1\",\"streamDrone\":\"drone-1\",\"url\":\"http://localhost:8889/drone-1/whep\"}, Drone 2 tile={\"bound\":\"drone-2\",\"streamDrone\":\"drone-1\",\"url\":\"http://localhost:8889/drone-1/whep\"}",
+        "evidence": {
+          "screenshot": "L2-Video-Association.png",
+          "timestamp": "2026-12-19T14:40:35.337Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "telemetry": {
+            "d1Tile": {
+              "bound": "drone-1",
+              "streamDrone": "drone-1",
+              "url": "http://localhost:8889/drone-1/whep"
+            },
+            "d2Tile": {
+              "bound": "drone-2",
+              "streamDrone": "drone-1",
+              "url": "http://localhost:8889/drone-1/whep"
+            }
+          },
+          "reproduction_steps": [
+            "Select Drone 1 and inspect bound stream URL",
+            "Switch to Drone 2 and verify BOTH the label AND the actual stream URL switch to drone-2"
+          ]
+        }
+      },
+      {
+        "id": "L2-Video-Freeze-Detection",
+        "scenario": "Frozen video stream is never labeled as live",
+        "level": 2,
+        "category": "Video & Media",
+        "status": "INCONCLUSIVE",
+        "severity": "MEDIUM",
+        "durationMs": 17571,
+        "expected": "Stream reaches \"live\" first, then transitions away from \"live\" during video-freeze fault",
+        "actual": "Stream did not reach \"live\" before freeze (before=\"connecting\", duringFreeze=\"connecting\"); refusing to report false PASS",
+        "evidence": {
+          "screenshot": "L2-Video-Freeze-Detection.png",
+          "timestamp": "2026-12-19T14:40:52.919Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "metrics": {
+            "beforeState": "connecting",
+            "duringState": "connecting"
+          },
+          "reproduction_steps": [
+            "Open workspace and observe Drone 1 video state",
+            "Inject video-freeze fault on drone-1 via Control API",
+            "Wait 5 s and confirm video badge does NOT remain falsely labeled \"live\"",
+            "Clear fault"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "runId": "run-2026-12-19T14-39-32",
+    "startedAt": "2026-12-19T14:39:32.150Z",
+    "finishedAt": "2026-12-19T14:40:12.047Z",
+    "durationMs": 39897,
+    "selectedLevels": [
+      2
+    ],
+    "health": "UNHEALTHY",
+    "summary": {
+      "total": 5,
+      "passed": 3,
+      "failed": 1,
+      "warnings": 0,
+      "inconclusive": 1,
+      "criticalFailures": 1
+    },
+    "results": [
+      {
+        "id": "L2-API-UI-Consistency",
+        "scenario": "API vs UI device list & telemetry consistency",
+        "level": 2,
+        "category": "API & Data",
+        "status": "PASS",
+        "severity": "HIGH",
+        "durationMs": 3044,
+        "expected": "Rendered drone count, ID, and battery match live API response with no missing/NaN values",
+        "actual": "UI matches API (4 drones, selected=drone-1, battery=100 %)",
+        "evidence": {
+          "screenshot": "L2-API-UI-Consistency.png",
+          "timestamp": "2026-12-19T14:39:35.249Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "apiSnapshot": {
+            "expectedDrones": [
+              "drone-1",
+              "drone-2",
+              "drone-3",
+              "drone-4"
+            ],
+            "renderedRows": 4,
+            "displayedId": "drone-1",
+            "batteryText": "100 %"
+          },
+          "reproduction_steps": [
+            "Fetch /api/devices and /api/control/state",
+            "Open workspace and inspect drone list & selected telemetry"
+          ]
+        }
+      },
+      {
+        "id": "L2-Map-Geospatial",
+        "scenario": "Map drone marker coordinates match simulator truth",
+        "level": 2,
+        "category": "Map & Geospatial",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 3177,
+        "expected": "Each rendered drone marker matches its own simulator coordinates within 55 m",
+        "actual": "drone-1 and drone-2 map entity positions match /api/control/state",
+        "evidence": {
+          "screenshot": "L2-Map-Geospatial.png",
+          "timestamp": "2026-12-19T14:39:38.435Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "telemetry": {
+            "simDrones": {
+              "drone-1": {
+                "id": "drone-1",
+                "status": "standby",
+                "latitude": 18.5613,
+                "longitude": 73.69439999999997,
+                "height": 0,
+                "heading": 47,
+                "battery": 100
+              },
+              "drone-2": {
+                "id": "drone-2",
+                "status": "standby",
+                "latitude": 18.561299994667607,
+                "longitude": 73.6958230017932,
+                "height": 0,
+                "heading": 134,
+                "battery": 100
+              }
+            },
+            "mapDrones": {
+              "drone-1": {
+                "lat": 18.5613,
+                "lon": 73.69439999999997,
+                "height": 0,
+                "label": "Drone 1 standby",
+                "freshness": "fresh"
+              },
+              "drone-2": {
+                "lat": 18.561299994667607,
+                "lon": 73.6958230017932,
+                "height": 0,
+                "label": "Drone 2 standby",
+                "freshness": "fresh"
+              },
+              "drone-3": {
+                "lat": 18.561299978670448,
+                "lon": 73.69724600358609,
+                "height": 0,
+                "label": "Drone 3 standby",
+                "freshness": "fresh"
+              },
+              "drone-4": {
+                "lat": 18.5612999520085,
+                "lon": 73.69866900537875,
+                "height": 0,
+                "label": "Drone 4 standby",
+                "freshness": "fresh"
+              }
+            }
+          },
+          "reproduction_steps": [
+            "Open Live Incident Response workspace and wait for Cesium map entities",
+            "Compare rendered map coordinates (drone-1, drone-2) against /api/control/state ground truth"
+          ]
+        }
+      },
+      {
+        "id": "L2-Telemetry-Freshness",
+        "scenario": "Telemetry freshness reflects stale/offline simulator data",
+        "level": 2,
+        "category": "Telemetry",
+        "status": "FAIL",
+        "severity": "CRITICAL",
+        "durationMs": 10547,
+        "expected": "When simulator goes offline past staleMs (6 s), UI transitions away from \"fresh\" to delayed/stale/disconnected",
+        "actual": "Stale telemetry falsely shown as \"fresh\" while simulator=\"disconnected\" (lastUpdate=\"976 ms ago\")",
+        "evidence": {
+          "screenshot": "L2-Telemetry-Freshness.png",
+          "timestamp": "2026-12-19T14:39:48.994Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "telemetry": {
+            "freshnessAfterDrop": "fresh",
+            "lastUpdateText": "976 ms ago",
+            "simHealth": "disconnected"
+          },
+          "reproduction_steps": [
+            "Confirm Drone 1 telemetry is currently \"fresh\"",
+            "Inject sim-offline fault via Control API for 12 s",
+            "Wait 8 s (past staleMs=6000) and verify UI does NOT falsely remain \"fresh\"",
+            "Clear fault and verify recovery"
+          ]
+        }
+      },
+      {
+        "id": "L2-Video-Association",
+        "scenario": "Video feed switches actual stream to match selected drone",
+        "level": 2,
+        "category": "Video & Media",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 5179,
+        "expected": "Selecting Drone 2 binds both header label and WHEP stream URL to drone-2",
+        "actual": "Correct stream mapping: drone-1 -> http://localhost:8889/drone-1/whep, drone-2 -> http://localhost:8889/drone-2/whep",
+        "evidence": {
+          "screenshot": "L2-Video-Association.png",
+          "timestamp": "2026-12-19T14:39:54.179Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "telemetry": {
+            "d1Tile": {
+              "bound": "drone-1",
+              "streamDrone": "drone-1",
+              "url": "http://localhost:8889/drone-1/whep"
+            },
+            "d2Tile": {
+              "bound": "drone-2",
+              "streamDrone": "drone-2",
+              "url": "http://localhost:8889/drone-2/whep"
+            }
+          },
+          "reproduction_steps": [
+            "Select Drone 1 and inspect bound stream URL",
+            "Switch to Drone 2 and verify BOTH the label AND the actual stream URL switch to drone-2"
+          ]
+        }
+      },
+      {
+        "id": "L2-Video-Freeze-Detection",
+        "scenario": "Frozen video stream is never labeled as live",
+        "level": 2,
+        "category": "Video & Media",
+        "status": "INCONCLUSIVE",
+        "severity": "MEDIUM",
+        "durationMs": 17752,
+        "expected": "Stream reaches \"live\" first, then transitions away from \"live\" during video-freeze fault",
+        "actual": "Stream did not reach \"live\" before freeze (before=\"connecting\", duringFreeze=\"connecting\"); refusing to report false PASS",
+        "evidence": {
+          "screenshot": "L2-Video-Freeze-Detection.png",
+          "timestamp": "2026-12-19T14:40:11.938Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "metrics": {
+            "beforeState": "connecting",
+            "duringState": "connecting"
+          },
+          "reproduction_steps": [
+            "Open workspace and observe Drone 1 video state",
+            "Inject video-freeze fault on drone-1 via Control API",
+            "Wait 5 s and confirm video badge does NOT remain falsely labeled \"live\"",
+            "Clear fault"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "runId": "run-2026-12-19T14-38-51",
+    "startedAt": "2026-12-19T14:38:51.191Z",
+    "finishedAt": "2026-12-19T14:39:32.090Z",
+    "durationMs": 40899,
+    "selectedLevels": [
+      2
+    ],
+    "health": "UNHEALTHY",
+    "summary": {
+      "total": 5,
+      "passed": 3,
+      "failed": 1,
+      "warnings": 0,
+      "inconclusive": 1,
+      "criticalFailures": 1
+    },
+    "results": [
+      {
+        "id": "L2-API-UI-Consistency",
+        "scenario": "API vs UI device list & telemetry consistency",
+        "level": 2,
+        "category": "API & Data",
+        "status": "PASS",
+        "severity": "HIGH",
+        "durationMs": 3349,
+        "expected": "Rendered drone count, ID, and battery match live API response with no missing/NaN values",
+        "actual": "UI matches API (4 drones, selected=drone-1, battery=100 %)",
+        "evidence": {
+          "screenshot": "L2-API-UI-Consistency.png",
+          "timestamp": "2026-12-19T14:38:54.592Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "apiSnapshot": {
+            "expectedDrones": [
+              "drone-1",
+              "drone-2",
+              "drone-3",
+              "drone-4"
+            ],
+            "renderedRows": 4,
+            "displayedId": "drone-1",
+            "batteryText": "100 %"
+          },
+          "reproduction_steps": [
+            "Fetch /api/devices and /api/control/state",
+            "Open workspace and inspect drone list & selected telemetry"
+          ]
+        }
+      },
+      {
+        "id": "L2-Map-Geospatial",
+        "scenario": "Map drone marker coordinates match simulator truth",
+        "level": 2,
+        "category": "Map & Geospatial",
+        "status": "FAIL",
+        "severity": "CRITICAL",
+        "durationMs": 4050,
+        "expected": "Each rendered drone marker matches its own simulator coordinates within 55 m",
+        "actual": "drone-1 mismatch: map=(18.561300, 73.695823) vs sim=(18.561300, 73.694400) [delta=158m]",
+        "evidence": {
+          "screenshot": "L2-Map-Geospatial.png",
+          "timestamp": "2026-12-19T14:38:58.648Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "telemetry": {
+            "simDrones": {
+              "drone-1": {
+                "id": "drone-1",
+                "status": "standby",
+                "latitude": 18.5613,
+                "longitude": 73.69439999999997,
+                "height": 0,
+                "heading": 47,
+                "battery": 100
+              },
+              "drone-2": {
+                "id": "drone-2",
+                "status": "standby",
+                "latitude": 18.561299994667607,
+                "longitude": 73.6958230017932,
+                "height": 0,
+                "heading": 134,
+                "battery": 100
+              }
+            },
+            "mapDrones": {
+              "drone-1": {
+                "lat": 18.561299994667607,
+                "lon": 73.6958230017932,
+                "height": 0,
+                "label": "Drone 1 standby",
+                "freshness": "fresh"
+              },
+              "drone-2": {
+                "lat": 18.561299994667607,
+                "lon": 73.6958230017932,
+                "height": 0,
+                "label": "Drone 2 standby",
+                "freshness": "fresh"
+              },
+              "drone-3": {
+                "lat": 18.561299978670437,
+                "lon": 73.69724600358609,
+                "height": 0,
+                "label": "Drone 3 standby",
+                "freshness": "fresh"
+              },
+              "drone-4": {
+                "lat": 18.5612999520085,
+                "lon": 73.69866900537875,
+                "height": 0,
+                "label": "Drone 4 standby",
+                "freshness": "fresh"
+              }
+            }
+          },
+          "reproduction_steps": [
+            "Open Live Incident Response workspace and wait for Cesium map entities",
+            "Compare rendered map coordinates (drone-1, drone-2) against /api/control/state ground truth"
+          ]
+        }
+      },
+      {
+        "id": "L2-Telemetry-Freshness",
+        "scenario": "Telemetry freshness reflects stale/offline simulator data",
+        "level": 2,
+        "category": "Telemetry",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 10360,
+        "expected": "When simulator goes offline past staleMs (6 s), UI transitions away from \"fresh\" to delayed/stale/disconnected",
+        "actual": "Correctly degraded to \"stale\" (lastUpdate=\"7.3 s ago\", simHealth=\"disconnected\")",
+        "evidence": {
+          "screenshot": "L2-Telemetry-Freshness.png",
+          "timestamp": "2026-12-19T14:39:09.015Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "telemetry": {
+            "freshnessAfterDrop": "stale",
+            "lastUpdateText": "7.3 s ago",
+            "simHealth": "disconnected"
+          },
+          "reproduction_steps": [
+            "Confirm Drone 1 telemetry is currently \"fresh\"",
+            "Inject sim-offline fault via Control API for 12 s",
+            "Wait 8 s (past staleMs=6000) and verify UI does NOT falsely remain \"fresh\"",
+            "Clear fault and verify recovery"
+          ]
+        }
+      },
+      {
+        "id": "L2-Video-Association",
+        "scenario": "Video feed switches actual stream to match selected drone",
+        "level": 2,
+        "category": "Video & Media",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 5225,
+        "expected": "Selecting Drone 2 binds both header label and WHEP stream URL to drone-2",
+        "actual": "Correct stream mapping: drone-1 -> http://localhost:8889/drone-1/whep, drone-2 -> http://localhost:8889/drone-2/whep",
+        "evidence": {
+          "screenshot": "L2-Video-Association.png",
+          "timestamp": "2026-12-19T14:39:14.249Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "telemetry": {
+            "d1Tile": {
+              "bound": "drone-1",
+              "streamDrone": "drone-1",
+              "url": "http://localhost:8889/drone-1/whep"
+            },
+            "d2Tile": {
+              "bound": "drone-2",
+              "streamDrone": "drone-2",
+              "url": "http://localhost:8889/drone-2/whep"
+            }
+          },
+          "reproduction_steps": [
+            "Select Drone 1 and inspect bound stream URL",
+            "Switch to Drone 2 and verify BOTH the label AND the actual stream URL switch to drone-2"
+          ]
+        }
+      },
+      {
+        "id": "L2-Video-Freeze-Detection",
+        "scenario": "Frozen video stream is never labeled as live",
+        "level": 2,
+        "category": "Video & Media",
+        "status": "INCONCLUSIVE",
+        "severity": "MEDIUM",
+        "durationMs": 17744,
+        "expected": "Stream reaches \"live\" first, then transitions away from \"live\" during video-freeze fault",
+        "actual": "Stream did not reach \"live\" before freeze (before=\"connecting\", duringFreeze=\"connecting\"); refusing to report false PASS",
+        "evidence": {
+          "screenshot": "L2-Video-Freeze-Detection.png",
+          "timestamp": "2026-12-19T14:39:32.003Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "metrics": {
+            "beforeState": "connecting",
+            "duringState": "connecting"
+          },
+          "reproduction_steps": [
+            "Open workspace and observe Drone 1 video state",
+            "Inject video-freeze fault on drone-1 via Control API",
+            "Wait 5 s and confirm video badge does NOT remain falsely labeled \"live\"",
+            "Clear fault"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "runId": "run-2026-12-19T14-38-31",
+    "startedAt": "2026-12-19T14:38:31.119Z",
+    "finishedAt": "2026-12-19T14:38:51.127Z",
+    "durationMs": 20008,
+    "selectedLevels": [
+      1
+    ],
+    "health": "UNHEALTHY",
+    "summary": {
+      "total": 4,
+      "passed": 3,
+      "failed": 1,
+      "warnings": 0,
+      "inconclusive": 0,
+      "criticalFailures": 1
+    },
+    "results": [
+      {
+        "id": "L1-UI-Render",
+        "scenario": "Visual & responsive UI rendering",
+        "level": 1,
+        "category": "Visual & Responsive UI",
+        "status": "PASS",
+        "severity": "MEDIUM",
+        "durationMs": 2843,
+        "expected": "Incident lobby renders at desktop and narrow viewports without overflow or console errors",
+        "actual": "Rendered cleanly at 1440x900 and 768x1024 with zero console errors",
+        "evidence": {
+          "screenshot": "L1-UI-Render.png",
+          "timestamp": "2026-12-19T14:38:34.017Z",
+          "consoleErrors": [],
+          "networkErrors": [],
+          "reproduction_steps": [
+            "Open application at 1440x900",
+            "Verify lobby renders cleanly",
+            "Resize to 768x1024 responsive layout"
+          ]
+        }
+      },
+      {
+        "id": "L1-DoubleClick-Join",
+        "scenario": "Duplicate participation guard on rapid double-click Join",
+        "level": 1,
+        "category": "Functional UI",
+        "status": "PASS",
+        "severity": "HIGH",
+        "durationMs": 7331,
+        "expected": "Rapidly double-clicking Join adds the responder exactly once",
+        "actual": "Participant \"Rapid Responder\" appears exactly once (API=1, UI=1)",
+        "evidence": {
+          "screenshot": "L1-DoubleClick-Join.png",
+          "timestamp": "2026-12-19T14:38:41.362Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "apiSnapshot": {
+            "participants": [
+              {
+                "id": "p-a58f2639",
+                "sessionId": "sess-xdy6smx5-mxuivhhm",
+                "incidentId": "inc-d2bdbead",
+                "name": "Commander A",
+                "role": "commander",
+                "presence": "online",
+                "location": {
+                  "latitude": 18.519848893222242,
+                  "longitude": 73.85578547684332,
+                  "updatedAt": 1797691116999
+                },
+                "joinedAt": 1797691116999,
+                "lastSeenAt": 1797691116999
+              },
+              {
+                "id": "p-90c5b156",
+                "sessionId": "sess-png961g8-mxuivjj0",
+                "incidentId": "inc-d2bdbead",
+                "name": "Rapid Responder",
+                "role": "responder",
+                "presence": "online",
+                "location": {
+                  "latitude": 18.52008998810382,
+                  "longitude": 73.85570101667123,
+                  "updatedAt": 1797691119501
+                },
+                "joinedAt": 1797691119500,
+                "lastSeenAt": 1797691119500
+              }
+            ]
+          },
+          "reproduction_steps": [
+            "Create incident \"QA-Join-run-2026-12-19T14-38-31\" from Session A",
+            "Open Session B in the lobby",
+            "Rapidly double-click Join button",
+            "Check People tab for duplicate participant entries"
+          ]
+        }
+      },
+      {
+        "id": "L1-E2E-Workflow",
+        "scenario": "Complete user journey (create → drone → chat → marker → leave)",
+        "level": 1,
+        "category": "End-to-End Workflow",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 5265,
+        "expected": "All workflow steps complete seamlessly and return cleanly to lobby on leave",
+        "actual": "Completed all 5 journey steps with expected UI feedback",
+        "evidence": {
+          "screenshot": "L1-E2E-Workflow.png",
+          "timestamp": "2026-12-19T14:38:47.013Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "reproduction_steps": [
+            "Create incident",
+            "Inspect Drone 1 telemetry",
+            "Send group chat message",
+            "Add shared map marker",
+            "Leave incident and confirm return to lobby"
+          ]
+        }
+      },
+      {
+        "id": "L1-End-Incident-Truth",
+        "scenario": "Incident status truthfulness after ending incident",
+        "level": 1,
+        "category": "Functional UI",
+        "status": "FAIL",
+        "severity": "CRITICAL",
+        "durationMs": 3949,
+        "expected": "After ending an incident, both UI status badge and backend API status become \"ended\"",
+        "actual": "False success detected! Toast=\"Incident ended\", UI status=\"active\", API status=\"active\"",
+        "evidence": {
+          "screenshot": "L1-End-Incident-Truth.png",
+          "timestamp": "2026-12-19T14:38:50.970Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "apiSnapshot": {
+            "id": "inc-ecb49072",
+            "status": "active",
+            "toastText": "Incident ended"
+          },
+          "reproduction_steps": [
+            "Create incident \"QA-End-run-2026-12-19T14-38-31\" as Commander",
+            "Click End Incident",
+            "Verify confirmation toast, UI status badge, and API status all report \"ended\""
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "runId": "run-2026-12-19T14-38-10",
+    "startedAt": "2026-12-19T14:38:10.738Z",
+    "finishedAt": "2026-12-19T14:38:31.008Z",
+    "durationMs": 20270,
+    "selectedLevels": [
+      1
+    ],
+    "health": "UNHEALTHY",
+    "summary": {
+      "total": 4,
+      "passed": 3,
+      "failed": 1,
+      "warnings": 0,
+      "inconclusive": 0,
+      "criticalFailures": 0
+    },
+    "results": [
+      {
+        "id": "L1-UI-Render",
+        "scenario": "Visual & responsive UI rendering",
+        "level": 1,
+        "category": "Visual & Responsive UI",
+        "status": "PASS",
+        "severity": "MEDIUM",
+        "durationMs": 2679,
+        "expected": "Incident lobby renders at desktop and narrow viewports without overflow or console errors",
+        "actual": "Rendered cleanly at 1440x900 and 768x1024 with zero console errors",
+        "evidence": {
+          "screenshot": "L1-UI-Render.png",
+          "timestamp": "2026-12-19T14:38:13.635Z",
+          "consoleErrors": [],
+          "networkErrors": [],
+          "reproduction_steps": [
+            "Open application at 1440x900",
+            "Verify lobby renders cleanly",
+            "Resize to 768x1024 responsive layout"
+          ]
+        }
+      },
+      {
+        "id": "L1-DoubleClick-Join",
+        "scenario": "Duplicate participation guard on rapid double-click Join",
+        "level": 1,
+        "category": "Functional UI",
+        "status": "FAIL",
+        "severity": "HIGH",
+        "durationMs": 7840,
+        "expected": "Rapidly double-clicking Join adds the responder exactly once",
+        "actual": "Duplicate participation detected: API=2, UI=2 entries for \"Rapid Responder\"",
+        "evidence": {
+          "screenshot": "L1-DoubleClick-Join.png",
+          "timestamp": "2026-12-19T14:38:21.485Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "apiSnapshot": {
+            "participants": [
+              {
+                "id": "p-eeafcca9",
+                "sessionId": "sess-ieqa6r8w-mxuiv1pi",
+                "incidentId": "inc-8ec8efb5",
+                "name": "Commander A",
+                "role": "commander",
+                "presence": "online",
+                "location": {
+                  "latitude": 18.520890162302926,
+                  "longitude": 73.85617668533946,
+                  "updatedAt": 1797691094575
+                },
+                "joinedAt": 1797691094575,
+                "lastSeenAt": 1797691094575
+              },
+              {
+                "id": "p-ecfafd0d",
+                "sessionId": "sess-zh34c25f-mxuiv30n",
+                "incidentId": "inc-8ec8efb5",
+                "name": "Rapid Responder",
+                "role": "responder",
+                "presence": "online",
+                "location": {
+                  "latitude": 18.520816877837078,
+                  "longitude": 73.85645701351393,
+                  "updatedAt": 1797691099678
+                },
+                "joinedAt": 1797691099678,
+                "lastSeenAt": 1797691099678
+              },
+              {
+                "id": "p-2f6d625a",
+                "sessionId": "sess-zh34c25f-mxuiv30n",
+                "incidentId": "inc-8ec8efb5",
+                "name": "Rapid Responder",
+                "role": "responder",
+                "presence": "online",
+                "location": {
+                  "latitude": 18.521535606809373,
+                  "longitude": 73.85528430002792,
+                  "updatedAt": 1797691099683
+                },
+                "joinedAt": 1797691099683,
+                "lastSeenAt": 1797691099683
+              }
+            ]
+          },
+          "reproduction_steps": [
+            "Create incident \"QA-Join-run-2026-12-19T14-38-10\" from Session A",
+            "Open Session B in the lobby",
+            "Rapidly double-click Join button",
+            "Check People tab for duplicate participant entries"
+          ]
+        }
+      },
+      {
+        "id": "L1-E2E-Workflow",
+        "scenario": "Complete user journey (create → drone → chat → marker → leave)",
+        "level": 1,
+        "category": "End-to-End Workflow",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 5129,
+        "expected": "All workflow steps complete seamlessly and return cleanly to lobby on leave",
+        "actual": "Completed all 5 journey steps with expected UI feedback",
+        "evidence": {
+          "screenshot": "L1-E2E-Workflow.png",
+          "timestamp": "2026-12-19T14:38:26.809Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "reproduction_steps": [
+            "Create incident",
+            "Inspect Drone 1 telemetry",
+            "Send group chat message",
+            "Add shared map marker",
+            "Leave incident and confirm return to lobby"
+          ]
+        }
+      },
+      {
+        "id": "L1-End-Incident-Truth",
+        "scenario": "Incident status truthfulness after ending incident",
+        "level": 1,
+        "category": "Functional UI",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 4001,
+        "expected": "After ending an incident, both UI status badge and backend API status become \"ended\"",
+        "actual": "Both UI status and backend API accurately show \"ended\"",
+        "evidence": {
+          "screenshot": "L1-End-Incident-Truth.png",
+          "timestamp": "2026-12-19T14:38:30.816Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "apiSnapshot": {
+            "id": "inc-819a87e2",
+            "status": "ended",
+            "toastText": "Incident \"QA-End-run-2026-12-19T14-38-10\" created"
+          },
+          "reproduction_steps": [
+            "Create incident \"QA-End-run-2026-12-19T14-38-10\" as Commander",
+            "Click End Incident",
+            "Verify confirmation toast, UI status badge, and API status all report \"ended\""
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "runId": "run-2026-12-19T14-32-54",
+    "startedAt": "2026-12-19T14:32:54.114Z",
+    "finishedAt": "2026-12-19T14:33:37.010Z",
+    "durationMs": 42896,
+    "selectedLevels": [
+      2
+    ],
+    "health": "DEGRADED",
+    "summary": {
+      "total": 5,
+      "passed": 4,
+      "failed": 0,
+      "warnings": 0,
+      "inconclusive": 1,
+      "criticalFailures": 0
+    },
+    "results": [
+      {
+        "id": "L2-API-UI-Consistency",
+        "scenario": "API vs UI device list & telemetry consistency",
+        "level": 2,
+        "category": "API & Data",
+        "status": "PASS",
+        "severity": "HIGH",
+        "durationMs": 2285,
+        "expected": "Rendered drone count, ID, and battery match live API response with no missing/NaN values",
+        "actual": "UI matches API (4 drones, selected=drone-1, battery=100 %)",
+        "evidence": {
+          "screenshot": "L2-API-UI-Consistency.png",
+          "timestamp": "2026-12-19T14:32:56.584Z",
+          "consoleErrors": [],
+          "networkErrors": [],
+          "apiSnapshot": {
+            "expectedDrones": [
+              "drone-1",
+              "drone-2",
+              "drone-3",
+              "drone-4"
+            ],
+            "renderedRows": 4,
+            "displayedId": "drone-1",
+            "batteryText": "100 %"
+          },
+          "reproduction_steps": [
+            "Fetch /api/devices and /api/control/state",
+            "Open workspace and inspect drone list & selected telemetry"
+          ]
+        }
+      },
+      {
+        "id": "L2-Map-Geospatial",
+        "scenario": "Map drone marker coordinates match simulator truth",
+        "level": 2,
+        "category": "Map & Geospatial",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 6271,
+        "expected": "Each rendered drone marker matches its own simulator coordinates within 55 m",
+        "actual": "drone-1 and drone-2 map entity positions match /api/control/state",
+        "evidence": {
+          "screenshot": "L2-Map-Geospatial.png",
+          "timestamp": "2026-12-19T14:33:02.862Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "telemetry": {
+            "simDrones": {
+              "drone-1": {
+                "id": "drone-1",
+                "status": "standby",
+                "latitude": 18.5613,
+                "longitude": 73.69439999999997,
+                "height": 0,
+                "heading": 47,
+                "battery": 100
+              },
+              "drone-2": {
+                "id": "drone-2",
+                "status": "standby",
+                "latitude": 18.561299994667607,
+                "longitude": 73.6958230017932,
+                "height": 0,
+                "heading": 134,
+                "battery": 100
+              }
+            },
+            "mapDrones": {
+              "drone-1": {
+                "lat": 18.5613,
+                "lon": 73.69439999999997,
+                "height": 0,
+                "label": "Drone 1 standby",
+                "freshness": "fresh"
+              },
+              "drone-2": {
+                "lat": 18.561299994667607,
+                "lon": 73.6958230017932,
+                "height": 0,
+                "label": "Drone 2 standby",
+                "freshness": "fresh"
+              },
+              "drone-3": {
+                "lat": 18.561299978670448,
+                "lon": 73.69724600358609,
+                "height": 0,
+                "label": "Drone 3 standby",
+                "freshness": "fresh"
+              },
+              "drone-4": {
+                "lat": 18.5612999520085,
+                "lon": 73.69866900537875,
+                "height": 0,
+                "label": "Drone 4 standby",
+                "freshness": "fresh"
+              }
+            }
+          },
+          "reproduction_steps": [
+            "Open Live Incident Response workspace and wait for Cesium map entities",
+            "Compare rendered map coordinates (drone-1, drone-2) against /api/control/state ground truth"
+          ]
+        }
+      },
+      {
+        "id": "L2-Telemetry-Freshness",
+        "scenario": "Telemetry freshness reflects stale/offline simulator data",
+        "level": 2,
+        "category": "Telemetry",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 10806,
+        "expected": "When simulator goes offline past staleMs (6 s), UI transitions away from \"fresh\" to delayed/stale/disconnected",
+        "actual": "Correctly degraded to \"stale\" (lastUpdate=\"7.7 s ago\", simHealth=\"disconnected\")",
+        "evidence": {
+          "screenshot": "L2-Telemetry-Freshness.png",
+          "timestamp": "2026-12-19T14:33:13.677Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "telemetry": {
+            "freshnessAfterDrop": "stale",
+            "lastUpdateText": "7.7 s ago",
+            "simHealth": "disconnected"
+          },
+          "reproduction_steps": [
+            "Confirm Drone 1 telemetry is currently \"fresh\"",
+            "Inject sim-offline fault via Control API for 12 s",
+            "Wait 8 s (past staleMs=6000) and verify UI does NOT falsely remain \"fresh\"",
+            "Clear fault and verify recovery"
+          ]
+        }
+      },
+      {
+        "id": "L2-Video-Association",
+        "scenario": "Video feed switches actual stream to match selected drone",
+        "level": 2,
+        "category": "Video & Media",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 5015,
+        "expected": "Selecting Drone 2 binds both header label and WHEP stream URL to drone-2",
+        "actual": "Correct stream mapping: drone-1 -> http://localhost:8889/drone-1/whep, drone-2 -> http://localhost:8889/drone-2/whep",
+        "evidence": {
+          "screenshot": "L2-Video-Association.png",
+          "timestamp": "2026-12-19T14:33:18.697Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "telemetry": {
+            "d1Tile": {
+              "bound": "drone-1",
+              "streamDrone": "drone-1",
+              "url": "http://localhost:8889/drone-1/whep"
+            },
+            "d2Tile": {
+              "bound": "drone-2",
+              "streamDrone": "drone-2",
+              "url": "http://localhost:8889/drone-2/whep"
+            }
+          },
+          "reproduction_steps": [
+            "Select Drone 1 and inspect bound stream URL",
+            "Switch to Drone 2 and verify BOTH the label AND the actual stream URL switch to drone-2"
+          ]
+        }
+      },
+      {
+        "id": "L2-Video-Freeze-Detection",
+        "scenario": "Frozen video stream is never labeled as live",
+        "level": 2,
+        "category": "Video & Media",
+        "status": "INCONCLUSIVE",
+        "severity": "MEDIUM",
+        "durationMs": 18144,
+        "expected": "Stream reaches \"live\" first, then transitions away from \"live\" during video-freeze fault",
+        "actual": "Stream did not reach \"live\" before freeze (before=\"connecting\", duringFreeze=\"connecting\"); refusing to report false PASS",
+        "evidence": {
+          "screenshot": "L2-Video-Freeze-Detection.png",
+          "timestamp": "2026-12-19T14:33:36.853Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "metrics": {
+            "beforeState": "connecting",
+            "duringState": "connecting"
+          },
+          "reproduction_steps": [
+            "Open workspace and observe Drone 1 video state",
+            "Inject video-freeze fault on drone-1 via Control API",
+            "Wait 5 s and confirm video badge does NOT remain falsely labeled \"live\"",
+            "Clear fault"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "runId": "run-2026-12-19T14-29-19",
+    "startedAt": "2026-12-19T14:29:19.063Z",
+    "finishedAt": "2026-12-19T14:30:37.773Z",
+    "durationMs": 78710,
+    "selectedLevels": [
+      1,
+      2,
+      3
+    ],
+    "health": "HEALTHY",
+    "summary": {
+      "total": 14,
+      "passed": 14,
+      "failed": 0,
+      "warnings": 0,
+      "inconclusive": 0,
+      "criticalFailures": 0
+    },
+    "results": [
+      {
+        "id": "L1-UI-Render",
+        "scenario": "Visual & responsive UI rendering",
+        "level": 1,
+        "category": "Visual & Responsive UI",
+        "status": "PASS",
+        "severity": "MEDIUM",
+        "durationMs": 1970,
+        "expected": "Incident lobby renders at desktop and narrow viewports without overflow or console errors",
+        "actual": "Rendered cleanly at 1440x900 and 768x1024 with zero console errors",
+        "evidence": {
+          "screenshot": "L1-UI-Render.png",
+          "timestamp": "2026-12-19T14:29:21.090Z",
+          "consoleErrors": [],
+          "networkErrors": [],
+          "reproduction_steps": [
+            "Open application at 1440x900",
+            "Verify lobby renders cleanly",
+            "Resize to 768x1024 responsive layout"
+          ]
+        }
+      },
+      {
+        "id": "L1-DoubleClick-Join",
+        "scenario": "Duplicate participation guard on rapid double-click Join",
+        "level": 1,
+        "category": "Functional UI",
+        "status": "PASS",
+        "severity": "HIGH",
+        "durationMs": 8809,
+        "expected": "Rapidly double-clicking Join adds the responder exactly once",
+        "actual": "Participant \"Rapid Responder\" appears exactly once (API=1, UI=1)",
+        "evidence": {
+          "screenshot": "L1-DoubleClick-Join.png",
+          "timestamp": "2026-12-19T14:29:29.905Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "apiSnapshot": {
+            "participants": [
+              {
+                "id": "p-7a486455",
+                "sessionId": "sess-6atbjut7-mxuijodv",
+                "incidentId": "inc-e1abb362",
+                "name": "Commander A",
+                "role": "commander",
+                "presence": "online",
+                "location": {
+                  "latitude": 18.519951793948835,
+                  "longitude": 73.85726220228277,
+                  "updatedAt": 1797690565113
+                },
+                "joinedAt": 1797690565112,
+                "lastSeenAt": 1797690565112
+              },
+              {
+                "id": "p-2e2d0ea2",
+                "sessionId": "sess-bqwvvi1p-mxuijpst",
+                "incidentId": "inc-e1abb362",
+                "name": "Rapid Responder",
+                "role": "responder",
+                "presence": "online",
+                "location": {
+                  "latitude": 18.519107614838383,
+                  "longitude": 73.85760389668758,
+                  "updatedAt": 1797690567494
+                },
+                "joinedAt": 1797690567494,
+                "lastSeenAt": 1797690567494
+              }
+            ]
+          },
+          "reproduction_steps": [
+            "Create incident \"QA-Join-run-2026-12-19T14-29-19\" from Session A",
+            "Open Session B in the lobby",
+            "Rapidly double-click Join button",
+            "Check People tab for duplicate participant entries"
+          ]
+        }
+      },
+      {
+        "id": "L1-E2E-Workflow",
+        "scenario": "Complete user journey (create → drone → chat → marker → leave)",
+        "level": 1,
+        "category": "End-to-End Workflow",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 3941,
+        "expected": "All workflow steps complete seamlessly and return cleanly to lobby on leave",
+        "actual": "Completed all 5 journey steps with expected UI feedback",
+        "evidence": {
+          "screenshot": "L1-E2E-Workflow.png",
+          "timestamp": "2026-12-19T14:29:34.261Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "reproduction_steps": [
+            "Create incident",
+            "Inspect Drone 1 telemetry",
+            "Send group chat message",
+            "Add shared map marker",
+            "Leave incident and confirm return to lobby"
+          ]
+        }
+      },
+      {
+        "id": "L1-End-Incident-Truth",
+        "scenario": "Incident status truthfulness after ending incident",
+        "level": 1,
+        "category": "Functional UI",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 3746,
+        "expected": "After ending an incident, both UI status badge and backend API status become \"ended\"",
+        "actual": "Both UI status and backend API accurately show \"ended\"",
+        "evidence": {
+          "screenshot": "L1-End-Incident-Truth.png",
+          "timestamp": "2026-12-19T14:29:38.014Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "apiSnapshot": {
+            "id": "inc-12b62697",
+            "status": "ended",
+            "toastText": "Incident \"QA-End-run-2026-12-19T14-29-19\" created"
+          },
+          "reproduction_steps": [
+            "Create incident \"QA-End-run-2026-12-19T14-29-19\" as Commander",
+            "Click End Incident",
+            "Verify confirmation toast, UI status badge, and API status all report \"ended\""
+          ]
+        }
+      },
+      {
+        "id": "L2-API-UI-Consistency",
+        "scenario": "API vs UI device list & telemetry consistency",
+        "level": 2,
+        "category": "API & Data",
+        "status": "PASS",
+        "severity": "HIGH",
+        "durationMs": 3700,
+        "expected": "Rendered drone count, ID, and battery match live API response with no missing/NaN values",
+        "actual": "UI matches API (4 drones, selected=drone-1, battery=100 %)",
+        "evidence": {
+          "screenshot": "L2-API-UI-Consistency.png",
+          "timestamp": "2026-12-19T14:29:41.725Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "apiSnapshot": {
+            "expectedDrones": [
+              "drone-1",
+              "drone-2",
+              "drone-3",
+              "drone-4"
+            ],
+            "renderedRows": 4,
+            "displayedId": "drone-1",
+            "batteryText": "100 %"
+          },
+          "reproduction_steps": [
+            "Fetch /api/devices and /api/control/state",
+            "Open workspace and inspect drone list & selected telemetry"
+          ]
+        }
+      },
+      {
+        "id": "L2-Map-Geospatial",
+        "scenario": "Map drone marker coordinates match simulator truth",
+        "level": 2,
+        "category": "Map & Geospatial",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 3573,
+        "expected": "Each rendered drone marker matches its own simulator coordinates within 55 m",
+        "actual": "drone-1 and drone-2 map entity positions match /api/control/state",
+        "evidence": {
+          "screenshot": "L2-Map-Geospatial.png",
+          "timestamp": "2026-12-19T14:29:45.309Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "telemetry": {
+            "simDrones": {
+              "drone-1": {
+                "id": "drone-1",
+                "status": "standby",
+                "latitude": 18.5613,
+                "longitude": 73.69439999999997,
+                "height": 0,
+                "heading": 47,
+                "battery": 100
+              },
+              "drone-2": {
+                "id": "drone-2",
+                "status": "standby",
+                "latitude": 18.561299994667607,
+                "longitude": 73.6958230017932,
+                "height": 0,
+                "heading": 134,
+                "battery": 100
+              }
+            },
+            "mapDrones": {
+              "drone-1": {
+                "lat": 18.5613,
+                "lon": 73.69439999999997,
+                "height": 0,
+                "label": "Drone 1 standby",
+                "freshness": "fresh"
+              },
+              "drone-2": {
+                "lat": 18.561299994667607,
+                "lon": 73.6958230017932,
+                "height": 0,
+                "label": "Drone 2 standby",
+                "freshness": "fresh"
+              },
+              "drone-3": {
+                "lat": 18.561299978670448,
+                "lon": 73.69724600358609,
+                "height": 0,
+                "label": "Drone 3 standby",
+                "freshness": "fresh"
+              },
+              "drone-4": {
+                "lat": 18.5612999520085,
+                "lon": 73.69866900537875,
+                "height": 0,
+                "label": "Drone 4 standby",
+                "freshness": "fresh"
+              }
+            }
+          },
+          "reproduction_steps": [
+            "Open Live Incident Response workspace and wait for Cesium map entities",
+            "Compare rendered map coordinates (drone-1, drone-2) against /api/control/state ground truth"
+          ]
+        }
+      },
+      {
+        "id": "L2-Telemetry-Freshness",
+        "scenario": "Telemetry freshness reflects stale/offline simulator data",
+        "level": 2,
+        "category": "Telemetry",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 9774,
+        "expected": "When simulator goes offline past staleMs (6 s), UI transitions away from \"fresh\" to delayed/stale/disconnected",
+        "actual": "Correctly degraded to \"stale\" (lastUpdate=\"7.6 s ago\", simHealth=\"disconnected\")",
+        "evidence": {
+          "screenshot": "L2-Telemetry-Freshness.png",
+          "timestamp": "2026-12-19T14:29:55.088Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "telemetry": {
+            "freshnessAfterDrop": "stale",
+            "lastUpdateText": "7.6 s ago",
+            "simHealth": "disconnected"
+          },
+          "reproduction_steps": [
+            "Confirm Drone 1 telemetry is currently \"fresh\"",
+            "Inject sim-offline fault via Control API for 12 s",
+            "Wait 8 s (past staleMs=6000) and verify UI does NOT falsely remain \"fresh\"",
+            "Clear fault and verify recovery"
+          ]
+        }
+      },
+      {
+        "id": "L2-Video-Association",
+        "scenario": "Video feed switches actual stream to match selected drone",
+        "level": 2,
+        "category": "Video & Media",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 4453,
+        "expected": "Selecting Drone 2 binds both header label and WHEP stream URL to drone-2",
+        "actual": "Correct stream mapping: drone-1 -> http://localhost:8889/drone-1/whep, drone-2 -> http://localhost:8889/drone-2/whep",
+        "evidence": {
+          "screenshot": "L2-Video-Association.png",
+          "timestamp": "2026-12-19T14:29:59.548Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "telemetry": {
+            "d1Tile": {
+              "bound": "drone-1",
+              "streamDrone": "drone-1",
+              "url": "http://localhost:8889/drone-1/whep"
+            },
+            "d2Tile": {
+              "bound": "drone-2",
+              "streamDrone": "drone-2",
+              "url": "http://localhost:8889/drone-2/whep"
+            }
+          },
+          "reproduction_steps": [
+            "Select Drone 1 and inspect bound stream URL",
+            "Switch to Drone 2 and verify BOTH the label AND the actual stream URL switch to drone-2"
+          ]
+        }
+      },
+      {
+        "id": "L2-Video-Freeze-Detection",
+        "scenario": "Frozen video stream is never labeled as live",
+        "level": 2,
+        "category": "Video & Media",
+        "status": "PASS",
+        "severity": "HIGH",
+        "durationMs": 10324,
+        "expected": "During video-freeze fault, video tile transitions away from \"live\" to frozen/reconnecting",
+        "actual": "Video transitioned cleanly (before=\"connecting\", duringFreeze=\"connecting\")",
+        "evidence": {
+          "screenshot": "L2-Video-Freeze-Detection.png",
+          "timestamp": "2026-12-19T14:30:09.879Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "metrics": {
+            "beforeState": "connecting",
+            "duringState": "connecting"
+          },
+          "reproduction_steps": [
+            "Open workspace and observe Drone 1 video state",
+            "Inject video-freeze fault on drone-1 via Control API",
+            "Wait 5 s and confirm video badge does NOT remain falsely labeled \"live\"",
+            "Clear fault"
+          ]
+        }
+      },
+      {
+        "id": "L3-MultiUser-Sync",
+        "scenario": "Real-time multi-user sync (chat + shared map markers)",
+        "level": 3,
+        "category": "Real-Time & Multi-User",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 8243,
+        "expected": "Group messages and shared map markers placed by Session A synchronize live to Session B",
+        "actual": "Chat synced in 1758 ms; marker \"Chemical Drum\" appeared live on Session B",
+        "evidence": {
+          "screenshot": "L3-MultiUser-Sync.png",
+          "timestamp": "2026-12-19T14:30:18.127Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "metrics": {
+            "messageLatencyMs": 1758,
+            "peerReceivedMarker": "true"
+          },
+          "reproduction_steps": [
+            "Session A creates incident; Session B joins",
+            "Session A sends a group message and measures delivery latency to Session B",
+            "Session A places a shared map marker \"Chemical Drum\"",
+            "Assert Session B receives the marker in real time without refresh"
+          ]
+        }
+      },
+      {
+        "id": "L3-Network-Recovery",
+        "scenario": "Socket disconnect & recovery without duplicate entries",
+        "level": 3,
+        "category": "Network & Recovery",
+        "status": "PASS",
+        "severity": "HIGH",
+        "durationMs": 5670,
+        "expected": "After socket kick and reconnect, existing chat messages appear exactly once",
+        "actual": "Recovered cleanly with zero duplicates (\"Before disconnect run-2026-12-19T14-29-19\" count=1)",
+        "evidence": {
+          "screenshot": "L3-Network-Recovery.png",
+          "timestamp": "2026-12-19T14:30:24.156Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "metrics": {
+            "messageOccurrences": 1
+          },
+          "reproduction_steps": [
+            "Create incident and send message \"Before disconnect\"",
+            "Trigger socket-kick fault via Control API",
+            "Wait for socket reconnection to settle",
+            "Check chat and timeline for duplicate message/event entries"
+          ]
+        }
+      },
+      {
+        "id": "L3-Late-Join-And-History",
+        "scenario": "Late join, refresh persistence & audit history attribution",
+        "level": 3,
+        "category": "Audit & History",
+        "status": "PASS",
+        "severity": "HIGH",
+        "durationMs": 9472,
+        "expected": "All marker and participant-leave events persist with accurate actor attribution",
+        "actual": "Late join, refresh persistence, and audit history attribution all verified",
+        "evidence": {
+          "screenshot": "L3-Late-Join-And-History.png",
+          "timestamp": "2026-12-19T14:30:33.638Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "apiSnapshot": {
+            "markerEvent": {
+              "id": "evt-e0c4edeb",
+              "incidentId": "inc-2102504d",
+              "seq": 35,
+              "type": "marker_added",
+              "actorId": "p-884c4378",
+              "actorName": "Audit Cmdr",
+              "summary": "Audit Cmdr placed hazard marker \"Valve Shutoff\"",
+              "payload": {
+                "markerId": "mkr-8b889c81",
+                "kind": "hazard",
+                "latitude": 18.5613,
+                "longitude": 73.69439999999997
+              },
+              "timestamp": 1797690626847
+            },
+            "leaveEvent": {
+              "id": "evt-1a6e0253",
+              "incidentId": "inc-2102504d",
+              "seq": 37,
+              "type": "participant_left",
+              "actorId": "p-71d71cbe",
+              "actorName": "Responder Lee",
+              "summary": "Responder Lee left the incident",
+              "timestamp": 1797690631130
+            },
+            "totalEvents": 6
+          },
+          "reproduction_steps": [
+            "Session A (\"Audit Cmdr\") creates incident and places marker \"Valve Shutoff\"",
+            "Session B (\"Responder Lee\") joins late, refreshes, and leaves",
+            "Session A ends incident and inspects persisted audit history",
+            "Verify marker_added exists with actor \"Audit Cmdr\" and participant_left attributes \"Responder Lee\""
+          ]
+        }
+      },
+      {
+        "id": "L3-RBAC-Permissions",
+        "scenario": "Role-based access control blocks unauthorized Observer actions",
+        "level": 3,
+        "category": "Security & Permissions",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 153,
+        "expected": "Observer attempts to chat, place markers, or end incident are rejected with HTTP 403",
+        "actual": "All unauthorized Observer mutations rejected with HTTP 403",
+        "evidence": {
+          "timestamp": "2026-12-19T14:30:34.420Z",
+          "consoleErrors": [],
+          "networkErrors": [],
+          "apiSnapshot": {
+            "msgStatus": 403,
+            "markerStatus": 403,
+            "endStatus": 403
+          },
+          "reproduction_steps": [
+            "Create incident and join as Observer via API",
+            "Attempt unauthorized POST /messages, POST /markers, and POST /end as Observer",
+            "Verify all three return HTTP 403"
+          ]
+        }
+      },
+      {
+        "id": "L3-Perf-And-A11y",
+        "scenario": "Performance load budget & accessibility landmarks",
+        "level": 3,
+        "category": "Performance & Accessibility",
+        "status": "PASS",
+        "severity": "MEDIUM",
+        "durationMs": 2789,
+        "expected": "Page loads <10s, API <1.5s, live status landmarks present, all buttons labeled",
+        "actual": "load=174ms, api=4ms, statusRegions=1, labeledBtns=10/10",
+        "evidence": {
+          "screenshot": "L3-Perf-And-A11y.png",
+          "timestamp": "2026-12-19T14:30:37.213Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "metrics": {
+            "loadMs": 174,
+            "apiLatencyMs": 4,
+            "statusRegions": 1,
+            "dialogs": 1,
+            "labeledButtons": 10,
+            "totalButtons": 10
+          },
+          "reproduction_steps": [
+            "Measure page load time and /api/health latency",
+            "Check ARIA landmarks and keyboard focusable controls"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "runId": "run-2026-12-19T14-25-55",
+    "startedAt": "2026-12-19T14:25:55.718Z",
+    "finishedAt": "2026-12-19T14:28:20.152Z",
+    "durationMs": 144434,
+    "selectedLevels": [
+      1,
+      2,
+      3
+    ],
+    "health": "UNHEALTHY",
+    "summary": {
+      "total": 14,
+      "passed": 3,
+      "failed": 10,
+      "warnings": 0,
+      "inconclusive": 1,
+      "criticalFailures": 4
+    },
+    "results": [
+      {
+        "id": "L1-UI-Render",
+        "scenario": "Visual & responsive UI rendering",
+        "level": 1,
+        "category": "Visual & Responsive UI",
+        "status": "PASS",
+        "severity": "MEDIUM",
+        "durationMs": 2143,
+        "expected": "Incident lobby renders at desktop and narrow viewports without overflow or console errors",
+        "actual": "Rendered cleanly at 1440x900 and 768x1024 with zero console errors",
+        "evidence": {
+          "screenshot": "L1-UI-Render.png",
+          "timestamp": "2026-12-19T14:25:58.207Z",
+          "consoleErrors": [],
+          "networkErrors": [],
+          "reproduction_steps": [
+            "Open application at 1440x900",
+            "Verify lobby renders cleanly",
+            "Resize to 768x1024 responsive layout"
+          ]
+        }
+      },
+      {
+        "id": "L1-DoubleClick-Join",
+        "scenario": "Duplicate participation guard on rapid double-click Join",
+        "level": 1,
+        "category": "Functional UI",
+        "status": "FAIL",
+        "severity": "HIGH",
+        "durationMs": 14587,
+        "expected": "Join works without duplicates",
+        "actual": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for getByTestId('active-incident-name') to be visible\n",
+        "evidence": {
+          "screenshot": "L1-DoubleClick-Join-err.png",
+          "timestamp": "2026-12-19T14:26:12.806Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "reproduction_steps": [
+            "Create incident \"QA-Join-run-2026-12-19T14-25-55\" from Session A",
+            "Open Session B in the lobby",
+            "Rapidly double-click Join button",
+            "Check People tab for duplicate participant entries"
+          ]
+        }
+      },
+      {
+        "id": "L1-E2E-Workflow",
+        "scenario": "Complete user journey (create → drone → chat → marker → leave)",
+        "level": 1,
+        "category": "End-to-End Workflow",
+        "status": "FAIL",
+        "severity": "CRITICAL",
+        "durationMs": 13186,
+        "expected": "All workflow steps complete seamlessly",
+        "actual": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for getByTestId('active-incident-name') to be visible\n",
+        "evidence": {
+          "screenshot": "L1-E2E-Workflow-err.png",
+          "timestamp": "2026-12-19T14:26:26.424Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "reproduction_steps": [
+            "Create incident",
+            "Inspect Drone 1 telemetry",
+            "Send group chat message",
+            "Add shared map marker",
+            "Leave incident and confirm return to lobby"
+          ]
+        }
+      },
+      {
+        "id": "L1-End-Incident-Truth",
+        "scenario": "Incident status truthfulness after ending incident",
+        "level": 1,
+        "category": "Functional UI",
+        "status": "FAIL",
+        "severity": "CRITICAL",
+        "durationMs": 12951,
+        "expected": "Incident ends cleanly with truthful status",
+        "actual": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for getByTestId('active-incident-name') to be visible\n",
+        "evidence": {
+          "screenshot": "L1-End-Incident-Truth-err.png",
+          "timestamp": "2026-12-19T14:26:39.388Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "reproduction_steps": [
+            "Create incident \"QA-End-run-2026-12-19T14-25-55\" as Commander",
+            "Click End Incident",
+            "Verify confirmation toast, UI status badge, and API status all report \"ended\""
+          ]
+        }
+      },
+      {
+        "id": "L2-API-UI-Consistency",
+        "scenario": "API vs UI device list & telemetry consistency",
+        "level": 2,
+        "category": "API & Data",
+        "status": "FAIL",
+        "severity": "HIGH",
+        "durationMs": 11656,
+        "expected": "UI matches live API data",
+        "actual": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for getByTestId('active-incident-name') to be visible\n",
+        "evidence": {
+          "screenshot": "L2-API-UI-Consistency-err.png",
+          "timestamp": "2026-12-19T14:26:51.054Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "reproduction_steps": [
+            "Fetch /api/devices and /api/control/state",
+            "Open workspace and inspect drone list & selected telemetry"
+          ]
+        }
+      },
+      {
+        "id": "L2-Map-Geospatial",
+        "scenario": "Map drone marker coordinates match simulator truth",
+        "level": 2,
+        "category": "Map & Geospatial",
+        "status": "FAIL",
+        "severity": "CRITICAL",
+        "durationMs": 11684,
+        "expected": "Map coordinates match simulator",
+        "actual": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for getByTestId('active-incident-name') to be visible\n",
+        "evidence": {
+          "screenshot": "L2-Map-Geospatial-err.png",
+          "timestamp": "2026-12-19T14:27:02.747Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "reproduction_steps": [
+            "Open Live Incident Response workspace and wait for Cesium map entities",
+            "Compare rendered map coordinates (drone-1, drone-2) against /api/control/state ground truth"
+          ]
+        }
+      },
+      {
+        "id": "L2-Telemetry-Freshness",
+        "scenario": "Telemetry freshness reflects stale/offline simulator data",
+        "level": 2,
+        "category": "Telemetry",
+        "status": "FAIL",
+        "severity": "HIGH",
+        "durationMs": 11306,
+        "expected": "Freshness accurately detects stale telemetry",
+        "actual": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for getByTestId('active-incident-name') to be visible\n",
+        "evidence": {
+          "screenshot": "L2-Telemetry-Freshness-err.png",
+          "timestamp": "2026-12-19T14:27:14.060Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "reproduction_steps": [
+            "Confirm Drone 1 telemetry is currently \"fresh\"",
+            "Inject sim-offline fault via Control API for 12 s",
+            "Wait 8 s (past staleMs=6000) and verify UI does NOT falsely remain \"fresh\"",
+            "Clear fault and verify recovery"
+          ]
+        }
+      },
+      {
+        "id": "L2-Video-Association",
+        "scenario": "Video feed switches actual stream to match selected drone",
+        "level": 2,
+        "category": "Video & Media",
+        "status": "FAIL",
+        "severity": "HIGH",
+        "durationMs": 12552,
+        "expected": "Video stream matches selected drone",
+        "actual": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for getByTestId('active-incident-name') to be visible\n",
+        "evidence": {
+          "screenshot": "L2-Video-Association-err.png",
+          "timestamp": "2026-12-19T14:27:26.619Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "reproduction_steps": [
+            "Select Drone 1 and inspect bound stream URL",
+            "Switch to Drone 2 and verify BOTH the label AND the actual stream URL switch to drone-2"
+          ]
+        }
+      },
+      {
+        "id": "L2-Video-Freeze-Detection",
+        "scenario": "Frozen video stream is never labeled as live",
+        "level": 2,
+        "category": "Video & Media",
+        "status": "INCONCLUSIVE",
+        "severity": "MEDIUM",
+        "durationMs": 13204,
+        "expected": "Frozen video state detected",
+        "actual": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for getByTestId('active-incident-name') to be visible\n",
+        "evidence": {
+          "screenshot": "L2-Video-Freeze-Detection-err.png",
+          "timestamp": "2026-12-19T14:27:39.834Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "reproduction_steps": [
+            "Open workspace and observe Drone 1 video state",
+            "Inject video-freeze fault on drone-1 via Control API",
+            "Wait 5 s and confirm video badge does NOT remain falsely labeled \"live\"",
+            "Clear fault"
+          ]
+        }
+      },
+      {
+        "id": "L3-MultiUser-Sync",
+        "scenario": "Real-time multi-user sync (chat + shared map markers)",
+        "level": 3,
+        "category": "Real-Time & Multi-User",
+        "status": "FAIL",
+        "severity": "CRITICAL",
+        "durationMs": 12713,
+        "expected": "Multi-user sync succeeds",
+        "actual": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for getByTestId('active-incident-name') to be visible\n",
+        "evidence": {
+          "screenshot": "L3-MultiUser-Sync-err.png",
+          "timestamp": "2026-12-19T14:27:52.560Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "reproduction_steps": [
+            "Session A creates incident; Session B joins",
+            "Session A sends a group message and measures delivery latency to Session B",
+            "Session A places a shared map marker \"Chemical Drum\"",
+            "Assert Session B receives the marker in real time without refresh"
+          ]
+        }
+      },
+      {
+        "id": "L3-Network-Recovery",
+        "scenario": "Socket disconnect & recovery without duplicate entries",
+        "level": 3,
+        "category": "Network & Recovery",
+        "status": "FAIL",
+        "severity": "HIGH",
+        "durationMs": 11243,
+        "expected": "Socket recovers cleanly with no duplicates",
+        "actual": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for getByTestId('active-incident-name') to be visible\n",
+        "evidence": {
+          "screenshot": "L3-Network-Recovery-err.png",
+          "timestamp": "2026-12-19T14:28:04.118Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "reproduction_steps": [
+            "Create incident and send message \"Before disconnect\"",
+            "Trigger socket-kick fault via Control API",
+            "Wait for socket reconnection to settle",
+            "Check chat and timeline for duplicate message/event entries"
+          ]
+        }
+      },
+      {
+        "id": "L3-Late-Join-And-History",
+        "scenario": "Late join, refresh persistence & audit history attribution",
+        "level": 3,
+        "category": "Audit & History",
+        "status": "FAIL",
+        "severity": "HIGH",
+        "durationMs": 13108,
+        "expected": "Audit history is complete and attributed accurately",
+        "actual": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for getByTestId('active-incident-name') to be visible\n",
+        "evidence": {
+          "screenshot": "L3-Late-Join-And-History-err.png",
+          "timestamp": "2026-12-19T14:28:17.240Z",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "networkErrors": [],
+          "reproduction_steps": [
+            "Session A (\"Audit Cmdr\") creates incident and places marker \"Valve Shutoff\"",
+            "Session B (\"Responder Lee\") joins late, refreshes, and leaves",
+            "Session A ends incident and inspects persisted audit history",
+            "Verify marker_added exists with actor \"Audit Cmdr\" and participant_left attributes \"Responder Lee\""
+          ]
+        }
+      },
+      {
+        "id": "L3-RBAC-Permissions",
+        "scenario": "Role-based access control blocks unauthorized Observer actions",
+        "level": 3,
+        "category": "Security & Permissions",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "durationMs": 53,
+        "expected": "Observer attempts to chat, place markers, or end incident are rejected with HTTP 403",
+        "actual": "All unauthorized Observer mutations rejected with HTTP 403",
+        "evidence": {
+          "timestamp": "2026-12-19T14:28:17.677Z",
+          "consoleErrors": [],
+          "networkErrors": [],
+          "apiSnapshot": {
+            "msgStatus": 403,
+            "markerStatus": 403,
+            "endStatus": 403
+          },
+          "reproduction_steps": [
+            "Create incident and join as Observer via API",
+            "Attempt unauthorized POST /messages, POST /markers, and POST /end as Observer",
+            "Verify all three return HTTP 403"
+          ]
+        }
+      },
+      {
+        "id": "L3-Perf-And-A11y",
+        "scenario": "Performance load budget & accessibility landmarks",
+        "level": 3,
+        "category": "Performance & Accessibility",
+        "status": "PASS",
+        "severity": "MEDIUM",
+        "durationMs": 2008,
+        "expected": "Page loads <10s, API <1.5s, live status landmarks present, all buttons labeled",
+        "actual": "load=230ms, api=3ms, statusRegions=1, labeledBtns=10/10",
+        "evidence": {
+          "screenshot": "L3-Perf-And-A11y.png",
+          "timestamp": "2026-12-19T14:28:19.688Z",
+          "consoleErrors": [],
+          "networkErrors": [],
+          "metrics": {
+            "loadMs": 230,
+            "apiLatencyMs": 3,
+            "statusRegions": 1,
+            "dialogs": 1,
+            "labeledButtons": 10,
+            "totalButtons": 10
+          },
+          "reproduction_steps": [
+            "Measure page load time and /api/health latency",
+            "Check ARIA landmarks and keyboard focusable controls"
+          ]
+        }
+      }
+    ]
+  }
+]

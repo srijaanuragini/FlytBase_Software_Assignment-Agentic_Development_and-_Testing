@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>IncidentGuard — Intelligent QA & Verification System</title>
+    <style>
+      :root { color-scheme: dark; font-family: Inter, system-ui, -apple-system, sans-serif; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #090d14; color: #e2e8f0; }
+      .shell { max-width: 1280px; margin: 0 auto; padding: 20px 24px 48px; }
+      header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; border-bottom: 1px solid #1e293b; padding-bottom: 14px; }
+      .kicker { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #60a5fa; font-weight: 700; }
+      h1 { margin: 2px 0 4px; font-size: 22px; }
+      .sub { font-size: 13px; color: #94a3b8; }
+      .links { display: flex; gap: 12px; align-items: center; font-size: 13px; }
+      a { color: #60a5fa; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+      .btn { border: 1px solid #334155; background: #1e293b; color: #f1f5f9; border-radius: 7px; padding: 8px 14px; font-weight: 600; font-size: 13px; cursor: pointer; }
+      .btn:hover:not(:disabled) { background: #2c3c54; }
+      .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+      .btn-primary { background: #2563eb; border-color: transparent; }
+      .btn-primary:hover:not(:disabled) { background: #1d4ed8; }
+      .health-banner { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-radius: 10px; border: 1px solid #243044; background: #111827; margin-bottom: 16px; }
+      .health-HEALTHY { border-color: #10b981; background: rgba(16, 185, 129, 0.12); }
+      .health-UNHEALTHY { border-color: #ef4444; background: rgba(239, 68, 68, 0.12); }
+      .health-DEGRADED { border-color: #f59e0b; background: rgba(245, 158, 11, 0.12); }
+      .health-label { font-size: 20px; font-weight: 800; letter-spacing: 0.04em; }
+      .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 18px; }
+      .stat { background: #111827; border: 1px solid #1f2937; border-radius: 9px; padding: 12px 14px; }
+      .stat-val { font-size: 24px; font-weight: 800; margin-top: 2px; }
+      .stat-lbl { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em; }
+      .grid { display: grid; grid-template-columns: 1fr 310px; gap: 16px; }
+      .panel { background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 14px; }
+      .panel h2 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; }
+      table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+      th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #1e293b; vertical-align: top; }
+      th { color: #94a3b8; font-size: 11px; text-transform: uppercase; }
+      tr.row { cursor: pointer; }
+      tr.row:hover { background: rgba(59, 130, 246, 0.08); }
+      .pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; display: inline-block; }
+      .p-PASS { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+      .p-FAIL { background: rgba(239, 68, 68, 0.24); color: #fca5a5; }
+      .p-WARNING { background: rgba(245, 158, 11, 0.24); color: #fcd34d; }
+      .p-INCONCLUSIVE { background: rgba(148, 163, 184, 0.22); color: #cbd5e1; }
+      .ev-box { margin-top: 14px; background: #0c121e; border: 1px solid #243044; border-radius: 9px; padding: 14px; }
+      .ev-box img { max-width: 100%; border-radius: 8px; border: 1px solid #334155; margin-top: 10px; }
+      pre { background: #070b12; padding: 10px; border-radius: 6px; overflow: auto; font-size: 11.5px; color: #cbd5e1; max-height: 220px; }
+      .hist-item { padding: 8px 10px; border-radius: 7px; border: 1px solid #1e293b; background: #0c121e; margin-bottom: 8px; cursor: pointer; font-size: 12px; }
+      .hist-item.active { border-color: #3b82f6; }
+      .phase-bar { background: rgba(37, 99, 235, 0.16); border: 1px solid rgba(59, 130, 246, 0.45); color: #93c5fd; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 13px; display: none; }
+      .phase-bar.show { display: block; }
+      @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div>
+          <div class="kicker">Autonomous End-to-End QA System</div>
+          <h1>IncidentGuard — Live Incident Response Verification</h1>
+          <div class="sub">Real-browser Playwright verification across UI, Map, Video, Telemetry, Multi-User Sync, Recovery &amp; Audit History</div>
+        </div>
+        <div class="links">
+          <a href="http://localhost:4010" target="_blank">Live App ↗</a>
+          <a href="http://localhost:4000/dashboard" target="_blank">Control Panel ↗</a>
+          <a href="http://localhost:4000/bugs" target="_blank">Bug Console ↗</a>
+        </div>
+      </header>
+
+      <div class="controls">
+        <button class="btn btn-primary" id="run-all">Run All Levels (1–3)</button>
+        <button class="btn" id="run-l1">Level 1 · UI &amp; Workflows</button>
+        <button class="btn" id="run-l2">Level 2 · Map, Video &amp; Telemetry</button>
+        <button class="btn" id="run-l3">Level 3 · Multi-User, Recovery &amp; Audit</button>
+        <button class="btn" id="export-btn" disabled>Export JSON Report</button>
+      </div>
+
+      <div class="phase-bar" id="phase-bar"></div>
+      <div class="health-banner" id="health-banner">
+        <div>
+          <div class="stat-lbl">Overall Application Health</div>
+          <div class="health-label" id="health-label">NO RUNS YET</div>
+        </div>
+        <div class="sub" id="run-meta">Click "Run All Levels" to execute real browser verification.</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="stat-lbl">Total Scenarios</div><div class="stat-val" id="st-total">0</div></div>
+        <div class="stat"><div class="stat-lbl">Passed</div><div class="stat-val" style="color:#6ee7b7" id="st-pass">0</div></div>
+        <div class="stat"><div class="stat-lbl">Failed</div><div class="stat-val" style="color:#fca5a5" id="st-fail">0</div></div>
+        <div class="stat"><div class="stat-lbl">Critical Failures</div><div class="stat-val" style="color:#f87171" id="st-crit">0</div></div>
+        <div class="stat"><div class="stat-lbl">Warnings / Inconcl.</div><div class="stat-val" style="color:#fcd34d" id="st-warn">0</div></div>
+        <div class="stat"><div class="stat-lbl">Duration</div><div class="stat-val" id="st-dur">—</div></div>
+      </div>
+
+      <div class="grid">
+        <div class="panel">
+          <h2>Execution Results</h2>
+          <table>
+            <thead><tr><th>Scenario</th><th>Level</th><th>Category</th><th>Status</th><th>Time</th></tr></thead>
+            <tbody id="results-body"><tr><td colspan="5" class="sub">No execution data yet.</td></tr></tbody>
+          </table>
+          <div class="ev-box" id="ev-box" style="display:none;"></div>
+        </div>
+        <div class="panel">
+          <h2>Run History</h2>
+          <div id="history-list" class="sub">No past runs yet.</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let activeReport = null;
+      let history = [];
+      let polling = null;
+
+      async function fetchStatus() {
+        const res = await fetch('/api/status');
+        const st = await res.json();
+        const bar = document.getElementById('phase-bar');
+        const btns = ['run-all', 'run-l1', 'run-l2', 'run-l3'].map((id) => document.getElementById(id));
+        if (st.running) {
+          bar.textContent = `Running: ${st.currentPhase}`;
+          bar.classList.add('show');
+          btns.forEach((b) => (b.disabled = true));
+          if (!polling) polling = setInterval(fetchStatus, 1500);
+        } else {
+          bar.classList.remove('show');
+          btns.forEach((b) => (b.disabled = false));
+          if (polling) { clearInterval(polling); polling = null; }
+          await fetchHistory();
+        }
+      }
+
+      async function fetchHistory() {
+        const res = await fetch('/api/history');
+        const data = await res.json();
+        history = data.history || [];
+        if (!activeReport && history.length > 0) activeReport = history[0];
+        else if (activeReport) {
+          const refreshed = history.find((h) => h.runId === activeReport.runId);
+          if (!refreshed && history.length > 0) activeReport = history[0];
+        }
+        renderHistory();
+        renderReport();
+      }
+
+      function renderHistory() {
+        const el = document.getElementById('history-list');
+        if (history.length === 0) { el.textContent = 'No past runs yet.'; return; }
+        el.innerHTML = history
+          .map(
+            (r) => `
+          <div class="hist-item ${activeReport && activeReport.runId === r.runId ? 'active' : ''}" data-run="${r.runId}">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${r.runId}</strong>
+              <span class="pill p-${r.health === 'HEALTHY' ? 'PASS' : r.health === 'UNHEALTHY' ? 'FAIL' : 'WARNING'}">${r.health}</span>
+            </div>
+            <div class="sub" style="margin-top:3px;">L${r.selectedLevels.join(',')} · ${r.summary.passed}/${r.summary.total} passed · ${(r.durationMs / 1000).toFixed(1)}s</div>
+          </div>`
+          )
+          .join('');
+        el.querySelectorAll('.hist-item').forEach((item) => {
+          item.addEventListener('click', () => {
+            activeReport = history.find((h) => h.runId === item.dataset.run);
+            document.getElementById('ev-box').style.display = 'none';
+            renderHistory();
+            renderReport();
+          });
+        });
+      }
+
+      function renderReport() {
+        const r = activeReport;
+        document.getElementById('export-btn').disabled = !r;
+        if (!r) return;
+        const banner = document.getElementById('health-banner');
+        banner.className = `health-banner health-${r.health}`;
+        document.getElementById('health-label').textContent = r.health;
+        document.getElementById('run-meta').textContent = `${r.runId} · ${new Date(r.finishedAt).toLocaleString()} · Levels ${r.selectedLevels.join(', ')}`;
+        document.getElementById('st-total').textContent = r.summary.total;
+        document.getElementById('st-pass').textContent = r.summary.passed;
+        document.getElementById('st-fail').textContent = r.summary.failed;
+        document.getElementById('st-crit').textContent = r.summary.criticalFailures;
+        document.getElementById('st-warn').textContent = r.summary.warnings + r.summary.inconclusive;
+        document.getElementById('st-dur').textContent = `${(r.durationMs / 1000).toFixed(1)}s`;
+
+        const body = document.getElementById('results-body');
+        body.innerHTML = r.results
+          .map(
+            (s, i) => `
+          <tr class="row" data-idx="${i}">
+            <td><strong>${s.scenario}</strong><div class="sub">${s.id} · ${s.actual.slice(0, 110)}</div></td>
+            <td>L${s.level}</td>
+            <td>${s.category}</td>
+            <td><span class="pill p-${s.status}">${s.status}</span></td>
+            <td>${(s.durationMs / 1000).toFixed(1)}s</td>
+          </tr>`
+          )
+          .join('');
+        body.querySelectorAll('.row').forEach((tr) => {
+          tr.addEventListener('click', () => showEvidence(r, r.results[Number(tr.dataset.idx)]));
+        });
+      }
+
+      function showEvidence(report, s) {
+        const box = document.getElementById('ev-box');
+        box.style.display = 'block';
+        const imgHtml = s.evidence.screenshot
+          ? `<img src="/evidence/${report.runId}/${s.evidence.screenshot}" alt="Evidence screenshot for ${s.id}" />`
+          : '';
+        box.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>${s.id} — ${s.scenario}</strong>
+            <span class="pill p-${s.status}">${s.status} · ${s.severity}</span>
+          </div>
+          <div class="sub" style="margin-top:6px;"><b>Expected:</b> ${s.expected}</div>
+          <div class="sub" style="margin-top:4px;"><b>Actual:</b> ${s.actual}</div>
+          <div class="sub" style="margin-top:4px;"><b>Timestamp:</b> ${s.evidence.timestamp}</div>
+          <div class="sub" style="margin-top:6px;"><b>Reproduction steps:</b> ${s.evidence.reproduction_steps.join(' → ')}</div>
+          ${imgHtml}
+          <pre>${JSON.stringify({ metrics: s.evidence.metrics, apiSnapshot: s.evidence.apiSnapshot, telemetry: s.evidence.telemetry, consoleErrors: s.evidence.consoleErrors, networkErrors: s.evidence.networkErrors }, null, 2)}</pre>
+        `;
+      }
+
+      async function trigger(levels) {
+        activeReport = null;
+        await fetch('/api/run', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ levels }),
+        });
+        await fetchStatus();
+      }
+
+      document.getElementById('run-all').addEventListener('click', () => trigger([1, 2, 3]));
+      document.getElementById('run-l1').addEventListener('click', () => trigger([1]));
+      document.getElementById('run-l2').addEventListener('click', () => trigger([2]));
+      document.getElementById('run-l3').addEventListener('click', () => trigger([3]));
+      document.getElementById('export-btn').addEventListener('click', () => {
+        if (!activeReport) return;
+        const blob = new Blob([JSON.stringify(activeReport, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${activeReport.runId}-report.json`;
+        a.click();
+      });
+
+      fetchStatus();
+    </script>
+  </body>
+</html>

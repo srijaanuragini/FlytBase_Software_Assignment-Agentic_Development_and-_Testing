@@ -5,7 +5,9 @@ COPY protocol/package.json protocol/
 COPY backend/package.json backend/
 RUN npm ci --omit=dev --workspace backend --workspace protocol
 COPY protocol protocol
+COPY bug-injection bug-injection
 COPY backend backend
+RUN mkdir -p /app/data
 WORKDIR /app/backend
 EXPOSE 4000
 CMD ["npx", "tsx", "src/index.ts"]

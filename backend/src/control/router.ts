@@ -5,7 +5,12 @@ import type { FaultController } from './faults.js';
 import type { SimClient } from './sim-client.js';
 import type { VideoController } from './video.js';
 
-export function controlRouter(sim: SimClient, video: VideoController, faults: FaultController): Router {
+export function controlRouter(
+  sim: SimClient,
+  video: VideoController,
+  faults: FaultController,
+  onCommand?: (deviceId: string, type: string) => void,
+): Router {
   const r = Router();
 
   const proxy = async (res: import('express').Response, fn: () => Promise<unknown>) => {
@@ -31,7 +36,11 @@ export function controlRouter(sim: SimClient, video: VideoController, faults: Fa
     if (typeof body?.deviceId !== 'string' || !['takeoff', 'land'].includes(body?.type)) {
       return res.status(400).json({ error: 'deviceId and type (takeoff|land) are required' });
     }
-    return proxy(res, () => sim.command(body));
+    return proxy(res, async () => {
+      const ack = await sim.command(body);
+      if (ack.ok) onCommand?.(body.deviceId, body.type);
+      return ack;
+    });
   });
 
   r.post('/drones', (req, res) => {

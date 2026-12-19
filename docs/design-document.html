@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>FlytBase Assignment — Design Document</title>
+<style>
+  @page { size: A4; margin: 7.5mm 9.5mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    font-size: 7.65pt;
+    line-height: 1.24;
+    color: #111827;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid #1d4ed8;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .kicker { font-size: 7pt; text-transform: uppercase; letter-spacing: 0.08em; color: #1d4ed8; font-weight: 700; }
+  h1 { margin: 1px 0 0; font-size: 14.5pt; color: #0f172a; }
+  .meta { text-align: right; font-size: 7.2pt; color: #475569; line-height: 1.3; }
+  h2 {
+    margin: 6px 0 2.5px;
+    font-size: 8.9pt;
+    color: #0f172a;
+    border-left: 3px solid #2563eb;
+    padding-left: 6px;
+    background: #eff6ff;
+    padding-top: 1px;
+    padding-bottom: 1px;
+  }
+  p { margin: 1.5px 0 3px; }
+  ul, ol { margin: 1.5px 0 3px; padding-left: 14px; }
+  li { margin-bottom: 1.2px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  table { width: 100%; border-collapse: collapse; margin: 2px 0 3px; font-size: 7.2pt; }
+  th, td { border: 1px solid #cbd5e1; padding: 2.3px 4px; text-align: left; vertical-align: top; }
+  th { background: #1e293b; color: #f8fafc; font-weight: 600; font-size: 7.2pt; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  code { font-family: "SFMono-Regular", Consolas, monospace; font-size: 7.6pt; background: #f1f5f9; padding: 0 3px; border-radius: 2px; }
+  .pill { display: inline-block; padding: 0.5px 5px; border-radius: 99px; font-weight: 700; font-size: 6.9pt; }
+  .p-fail { background: #fee2e2; color: #991b1b; }
+  .p-pass { background: #d1fae5; color: #065f46; }
+  .callout {
+    background: #fefce8;
+    border: 1px solid #facc15;
+    border-radius: 4px;
+    padding: 4px 7px;
+    font-size: 7.7pt;
+    margin: 4px 0;
+  }
+  .arch-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 5px;
+    background: #f8fafc;
+    margin: 4px 0;
+  }
+  .page-break { page-break-before: always; }
+  .footer { font-size: 7pt; color: #64748b; text-align: center; margin-top: 6px; border-top: 1px solid #e2e8f0; padding-top: 3px; }
+</style>
+</head>
+<body>
+  <!-- PAGE 1 -->
+  <div class="header">
+    <div>
+      <div class="kicker">FlytBase Hiring Assignment · Agentic Development &amp; Testing</div>
+      <h1>Live Incident Response &amp; IncidentGuard</h1>
+    </div>
+    <div class="meta">
+      <strong>Design Document</strong> (2 Pages Max)<br/>
+      5-Service Docker Stack · 14 E2E Scenarios<br/>
+      8/8 Injected Bugs Detected Black-Box
+    </div>
+  </div>
+
+  <h2>1. Agent Orchestration &amp; Development Workflow</h2>
+  <p>We executed the build as a gated Agentic Development Lifecycle (ADLC) across six specialized role stages recorded in <code>docs/AGENT_WORK_LOG.md</code>. Phase 0 (starter-kit inspection, requirements traceability, architecture) completed and stopped for review before implementation began:</p>
+  <div class="two-col">
+    <ul>
+      <li><strong>Product Architect:</strong> Audited APIs/sockets/faults, separated <em>documented</em> vs <em>inferred</em> requirements (flagging the absent external PRD), and drafted architecture &amp; risk mitigations.</li>
+      <li><strong>Backend Engineer:</strong> Extended <code>@cockpit/protocol</code>, built atomic JSON persistence, incident/RBAC services, group/DM chat, markers, timeline, and isolated bug-injection hooks.</li>
+      <li><strong>Frontend Engineer:</strong> Built the 3-column dark React+Cesium workspace with freshness pills, dynamic telemetry, stall-aware WebRTC video, and multi-user collaboration.</li>
+    </ul>
+    <ul>
+      <li><strong>QA Automation Engineer:</strong> Built standalone <strong>IncidentGuard</strong> (<code>:4020</code>) with multi-context Playwright, local Docker TCP proxy, 14 L1–L3 scenarios, and evidence dashboard.</li>
+      <li><strong>Reliability Engineer:</strong> Designed 8 realistic, non-crashing product bugs (<code>BUG-01..08</code>) toggleable at runtime without restarts, plus starter-kit fault drills.</li>
+      <li><strong>Integration &amp; Review Engineer:</strong> Executed clean baselines, fixed real bugs caught by IncidentGuard, verified the 8/8 detection sweep, and compiled submission artifacts.</li>
+    </ul>
+  </div>
+
+  <h2>2. Product Architecture</h2>
+  <p>We extended the starter kit in place — reusing its deterministic simulator (<code>:4100</code>), Socket.io hub (<code>:4000</code>), MediaMTX/WHEP pipeline (<code>:8889</code>), and Control API — adding three clean modules:</p>
+  <div class="arch-box">
+    <svg viewBox="0 0 740 120" width="100%" height="108" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif">
+      <rect x="6" y="14" width="175" height="92" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+      <text x="93" y="31" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a">Browser Clients (:4010)</text>
+      <text x="93" y="47" text-anchor="middle" font-size="7.6" fill="#334155">React 18 · Cesium 1.122 · Zustand 5</text>
+      <text x="93" y="61" text-anchor="middle" font-size="7.4" fill="#475569">Lobby · Freshness Map · VideoTile</text>
+      <text x="93" y="74" text-anchor="middle" font-size="7.4" fill="#475569">Dynamic Telemetry · Chat · DM</text>
+      <text x="93" y="87" text-anchor="middle" font-size="7.4" fill="#475569">Markers · Timeline · Per-Tab Session</text>
+
+      <rect x="235" y="14" width="210" height="92" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.3"/>
+      <text x="340" y="31" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532d">Backend Hub (:4000)</text>
+      <text x="340" y="47" text-anchor="middle" font-size="7.5" fill="#334155">Express 4 · Socket.io 4.8 · /dashboard</text>
+      <text x="340" y="61" text-anchor="middle" font-size="7.4" fill="#475569">Incidents · RBAC · Chat · Markers · Audit</text>
+      <text x="340" y="74" text-anchor="middle" font-size="7.4" fill="#475569">Atomic JSON Store (/app/data volume)</text>
+      <text x="340" y="87" text-anchor="middle" font-size="7.3" fill="#991b1b" font-weight="600">Isolated /api/admin/bugs + /bugs UI</text>
+
+      <rect x="498" y="10" width="234" height="44" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1.2"/>
+      <text x="615" y="26" text-anchor="middle" font-size="8.8" font-weight="700" fill="#713f12">Simulator (:4100) + MediaMTX (:8889)</text>
+      <text x="615" y="41" text-anchor="middle" font-size="7.2" fill="#475569">4 Docks/Drones · 1–2 Hz Telemetry · WHEP Video</text>
+
+      <rect x="498" y="64" width="234" height="46" rx="6" fill="#fdf2f8" stroke="#db2777" stroke-width="1.3"/>
+      <text x="615" y="80" text-anchor="middle" font-size="8.8" font-weight="700" fill="#831843">IncidentGuard QA (:4020) — Isolated</text>
+      <text x="615" y="94" text-anchor="middle" font-size="7.2" fill="#475569">Playwright Chromium · TCP Proxy · Evidence Store</text>
+      <text x="615" y="104" text-anchor="middle" font-size="6.8" fill="#831843" font-weight="600">NEVER calls /api/admin/bugs or reads flags</text>
+
+      <line x1="181" y1="54" x2="235" y2="54" stroke="#2563eb" stroke-width="1.4" marker-end="url(#a)"/>
+      <line x1="445" y1="34" x2="498" y2="34" stroke="#16a34a" stroke-width="1.2"/>
+      <line x1="498" y1="88" x2="445" y2="88" stroke="#db2777" stroke-width="1.2" stroke-dasharray="4 2"/>
+      <path d="M 555 110 L 555 116 L 93 116 L 93 106" fill="none" stroke="#db2777" stroke-width="1.2" stroke-dasharray="4 2"/>
+    </svg>
+  </div>
+  <ul>
+    <li><strong>Backend (<code>backend/src/</code>):</strong> <code>persistence/store.ts</code> performs atomic temp-file + <code>rename()</code> writes to a named Docker volume (<code>incident_data</code>). <code>incidents/service.ts</code> enforces idempotent joins, RBAC, <code>clientMsgId</code> dedup, and append-only attributed audit events. <code>telemetry/freshness.ts</code> serves configurable thresholds (Delayed 2.5 s, Stale 6 s, Disconnected 15 s).</li>
+    <li><strong>Frontend (<code>frontend/src/</code>):</strong> Preserves existing manual kick/refusal reconnect logic in <code>socket-client.ts</code> and re-syncs canonical incident state on reconnect. <code>TelemetryPanel.tsx</code> dynamically renders extra/unknown telemetry fields (FR-3.3) and gracefully shows <code>—</code> for missing fields. <code>VideoTile.tsx</code> monitors frame progress (<code>requestVideoFrameCallback</code> + <code>currentTime</code>) and exposes actual bound <code>data-stream-url</code> separately from the label. <code>CesiumMap.tsx</code> displays freshness-tagged drones, participant pins, shared markers, click-to-place mode, and a read-only <code>window.__LIR_MAP_STATE__()</code> inspector.</li>
+    <li><strong>Bug Injection (<code>bug-injection/</code>):</strong> Isolated registry exposed at <code>/api/admin/bugs</code> and <code>http://localhost:4000/bugs</code>. Server-side transforms let all 8 bugs toggle on/off instantly with zero container rebuilds.</li>
+  </ul>
+
+  <h2>3. Main Implementation Simplifications</h2>
+  <ul>
+    <li><strong>Missing External PRD:</strong> The referenced <em>"Live Incident Response: Product Requirements"</em> PDF (§6–§9) was not in the workspace or starter kit. Every requirement in <code>docs/REQUIREMENT_TRACEABILITY.md</code> is tagged <code>DOCUMENTED</code> vs <code>INFERRED</code>.</li>
+    <li><strong>Authentication:</strong> Simplified to name + role selection (<code>commander</code>, <code>operator</code>, <code>responder</code>, <code>observer</code>) with per-tab <code>sessionStorage</code> IDs so parallel contexts act as distinct users; RBAC (<code>403</code>) is strictly enforced server-side.</li>
+    <li><strong>Persistence &amp; Media:</strong> Atomic JSON store avoids native C++ addons on Alpine and extra DB containers. Responders use simulated GPS coordinates; drones use the starter kit's four looping MP4 clips via MediaMTX.</li>
+  </ul>
+
+  <h2>4. Testing-System Architecture — IncidentGuard</h2>
+  <p><strong>IncidentGuard</strong> runs in its own container (<code>mcr.microsoft.com/playwright:v1.49.1-noble</code>, port <code>:4020</code>) with strict black-box isolation: it never imports backend code, never reads bug config files, and never calls <code>/api/admin/bugs</code> or <code>/api/incidents/client-policy</code>.</p>
+  <div class="two-col">
+    <ul>
+      <li><strong>Transparent TCP Proxy:</strong> Lightweight forwarder maps <code>127.0.0.1:4010/4000/8889/8189</code> to Docker services so Chromium exercises exact user-facing URLs with zero product code changes.</li>
+      <li><strong>Evidence Collector:</strong> Saves per-run screenshots, console errors, failed network requests, API/telemetry snapshots, latency metrics, timestamps, and reproduction steps under <code>testing/evidence/&lt;runId&gt;/</code>.</li>
+    </ul>
+    <ul>
+      <li><strong>Web Dashboard (<code>:4020</code>):</strong> Live health banner (<code>HEALTHY</code> / <code>UNHEALTHY</code> / <code>DEGRADED</code>), targeted level runners (All / L1 / L2 / L3), execution history (<code>history.json</code>), inline screenshot inspector, and JSON export.</li>
+      <li><strong>Environment Fixtures:</strong> Drives <code>/api/control/sim</code> and <code>/api/control/fault</code> strictly for deterministic setup and real fault drills (<code>sim-offline</code>, <code>video-freeze</code>, <code>socket-kick</code>).</li>
+    </ul>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page-break"></div>
+  <h2>5. How Expected Behavior Is Defined (Oracle Design)</h2>
+  <p>A <code>200 OK</code> API call never guarantees a correct operational screen. Every scenario compares an <strong>observable UI claim</strong> against an <strong>independent ground-truth oracle</strong>:</p>
+  <table>
+    <thead><tr><th style="width:23%">Domain</th><th style="width:36%">Observable UI Claim Checked</th><th style="width:41%">Independent Oracle / Invariant</th></tr></thead>
+    <tbody>
+      <tr><td>Join idempotency</td><td>Responder rows visible in People tab</td><td>Count matches <code>/api/incidents/:id</code> and equals exactly <code>1</code> after rapid double-click</td></tr>
+      <tr><td>Action truthfulness</td><td>Success toast &amp; incident status pill</td><td>Both UI <code>data-status</code> and API <code>incident.status</code> must equal <code>ended</code></td></tr>
+      <tr><td>Map &amp; geospatial</td><td>Rendered Cesium drone marker coordinates</td><td>Matches <code>/api/control/state</code> ground truth within <code>55 m</code> (<code>0.0005°</code>)</td></tr>
+      <tr><td>Telemetry freshness</td><td>Freshness pill (<code>fresh/delayed/stale/disconnected</code>)</td><td>Must leave <code>fresh</code> after injecting <code>sim-offline</code> fault past <code>staleMs=6s</code></td></tr>
+      <tr><td>Video association &amp; freeze</td><td>Header label, bound stream URL &amp; badge</td><td><code>data-stream-drone</code> matches selected drone; freeze test requires <code>live</code> precondition</td></tr>
+      <tr><td>Multi-user sync &amp; recovery</td><td>Peer browser session &amp; post-kick chat</td><td>Session B receives live marker/chat; pre-disconnect message count equals <code>1</code></td></tr>
+      <tr><td>Audit history &amp; RBAC</td><td>Closed timeline &amp; Observer UI controls</td><td>Required events exist with exact <code>actorName</code>; Observer API mutations return <code>403</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>6. Testing Levels &amp; Categories Covered (14 Real-Browser Scenarios)</h2>
+  <table>
+    <thead><tr><th style="width:8%">Level</th><th style="width:28%">Categories</th><th style="width:64%">Scenarios Executed in Real Chromium</th></tr></thead>
+    <tbody>
+      <tr><td><strong>L1</strong> (4)</td><td>Visual, Responsive, Functional UI, E2E Workflow</td><td><code>L1-UI-Render</code> (1440×900 &amp; 768×1024), <code>L1-DoubleClick-Join</code>, <code>L1-E2E-Workflow</code> (create → inspect drone → chat → marker → leave), <code>L1-End-Incident-Truth</code></td></tr>
+      <tr><td><strong>L2</strong> (5)</td><td>API &amp; Data, Map/Geospatial, Telemetry, Video</td><td><code>L2-API-UI-Consistency</code>, <code>L2-Map-Geospatial</code>, <code>L2-Telemetry-Freshness</code> (<code>sim-offline</code>), <code>L2-Video-Association</code>, <code>L2-Video-Freeze-Detection</code> (<code>video-freeze</code>)</td></tr>
+      <tr><td><strong>L3</strong> (5)</td><td>Multi-User, Recovery, Audit/History, RBAC, Perf/A11y</td><td><code>L3-MultiUser-Sync</code> (2 contexts: chat + marker), <code>L3-Network-Recovery</code> (<code>socket-kick</code>), <code>L3-Late-Join-And-History</code> (refresh + closed audit), <code>L3-RBAC-Permissions</code>, <code>L3-Perf-And-A11y</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>7. Injected Bugs &amp; Black-Box Detection Matrix (8 / 8 Detected)</h2>
+  <p>Each bug was enabled independently via <code>/api/admin/bugs</code> and tested by IncidentGuard without revealing which bug was active. All 8 produced <code>UNHEALTHY</code> with concrete evidence (<code>testing/reports/bug-detection-matrix.json</code>):</p>
+  <table>
+    <thead><tr><th style="width:8%">Bug</th><th style="width:5%">Lvl</th><th style="width:24%">Realistic Fault</th><th style="width:21%">Caught By</th><th style="width:8%">Status</th><th style="width:34%">Actual Evidence Recorded</th></tr></thead>
+    <tbody>
+      <tr><td><code>BUG-01</code></td><td>L1</td><td>Duplicate join on double-click</td><td><code>L1-DoubleClick-Join</code></td><td><span class="pill p-fail">FAIL</span></td><td>API=2, UI=2 entries for <code>"Rapid Responder"</code></td></tr>
+      <tr><td><code>BUG-02</code></td><td>L1</td><td>False success on End Incident</td><td><code>L1-End-Incident-Truth</code></td><td><span class="pill p-fail">FAIL</span></td><td>Toast <code>"Incident ended"</code>, UI &amp; API stayed <code>"active"</code></td></tr>
+      <tr><td><code>BUG-03</code></td><td>L2</td><td>Swapped drone map coords</td><td><code>L2-Map-Geospatial</code></td><td><span class="pill p-fail">FAIL</span></td><td><code>drone-1</code> rendered <code>158m</code> away from sim truth</td></tr>
+      <tr><td><code>BUG-04</code></td><td>L2</td><td>Stale telemetry shown fresh</td><td><code>L2-Telemetry-Freshness</code></td><td><span class="pill p-fail">FAIL</span></td><td>UI showed <code>"fresh"</code> while sim=<code>"disconnected"</code></td></tr>
+      <tr><td><code>BUG-05</code></td><td>L2</td><td>Video label ≠ actual stream</td><td><code>L2-Video-Association</code></td><td><span class="pill p-fail">FAIL</span></td><td><code>drone-2</code> label playing <code>drone-1/whep</code></td></tr>
+      <tr><td><code>BUG-06</code></td><td>L3</td><td>Marker not broadcast to peers</td><td><code>L3-MultiUser-Sync</code></td><td><span class="pill p-fail">FAIL</span></td><td>Chat synced (227 ms); marker missing on Session B</td></tr>
+      <tr><td><code>BUG-07</code></td><td>L3</td><td>Duplicate events on reconnect</td><td><code>L3-Network-Recovery</code></td><td><span class="pill p-fail">FAIL</span></td><td>Pre-disconnect message appeared <code>2</code> times</td></tr>
+      <tr><td><code>BUG-08</code></td><td>L3</td><td>Corrupted audit history</td><td><code>L3-Late-Join-And-History</code></td><td><span class="pill p-fail">FAIL</span></td><td>Missing <code>marker_added</code>; actor <code>"Unknown Responder"</code></td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <strong>Organic Real-World Catch + Clean Baseline:</strong> On its very first run, IncidentGuard caught a genuine <code>apiFetch()</code> double-<code>JSON.stringify()</code> bug (HTTP <code>400</code>) that <code>tsc --noEmit</code> missed. After fixing it and disabling all 8 bugs (<code>run-2026-12-19T14-42-46</code>), the full suite reports <strong>13 PASS / 0 FAIL / 1 INCONCLUSIVE</strong> (load 197 ms, API 2 ms, 0 console errors).
+  </div>
+
+  <h2>8. Cost, Flakiness Management &amp; Honesty Taxonomy</h2>
+  <div class="two-col">
+    <ul>
+      <li><strong>Zero LLM Cost for Deterministic Checks:</strong> All 14 measurable invariants (coords, stream URLs, counts, attribution, RBAC, dedup) run in pure TypeScript + Playwright at zero token cost.</li>
+      <li><strong>Deterministic Fixtures:</strong> Each run clears faults, resets the simulator (<code>speed: 3</code>), and isolates state using run-scoped incident IDs (<code>QA-*-&lt;runId&gt;</code>).</li>
+      <li><strong>Targeted Runs &amp; Low Wait Overhead:</strong> Explicit Playwright waits (<code>waitForFunction</code>, DOM locators) avoid blind polling. Individual levels run in 20–40 s; full suite ~85 s.</li>
+    </ul>
+    <ul>
+      <li><strong>PASS / FAIL / WARNING / INCONCLUSIVE:</strong> We never emit a fake pass when a check cannot execute.</li>
+      <li><strong>Real Codec Boundary Diagnosed:</strong> Playwright's open-source Chromium reports <code>RTCRtpReceiver.getCapabilities('video')</code> = <code>['video/VP8']</code> only, while MediaMTX streams H.264 (<code>avc1</code>). Real desktop Chrome plays live video; headless Chromium negotiates <code>WHEP 201</code> but stays <code>connecting</code> — so <code>L2-Video-Freeze-Detection</code> honestly reports <code>INCONCLUSIVE</code> instead of a false <code>PASS</code>.</li>
+    </ul>
+  </div>
+
+  <h2>9. Tools &amp; Models Used</h2>
+  <p><strong>Platform:</strong> TypeScript 5.6, React 18, Vite 5, Cesium 1.122, Zustand 5, Express 4, Socket.io 4.8, MediaMTX + ffmpeg (WebRTC/WHEP), Playwright 1.49.1, Docker Compose v5.8.1 (zero host Node required). <strong>AI Orchestration:</strong> Antigravity powered by Gemini Helium (High) directing the 6-stage engineering workflow, live debugging, screenshot inspection, and PDF rendering.</p>
+
+  <h2>10. What We Would Improve With Two Additional Weeks</h2>
+  <div class="two-col">
+    <ul>
+      <li><strong>True Video Frame Diffing:</strong> Install full Google Chrome channel (or add a VP8 simulcast track) in Playwright and assert pixel-level frame progression via <code>canvas.getContext('2d')</code> under freeze, stutter, and degrade faults.</li>
+      <li><strong>Production Persistence &amp; Auth:</strong> Move to PostgreSQL + Redis Socket.io adapter for multi-node HA, add real OIDC/JWT auth, and cryptographically sign closed incident audit logs.</li>
+    </ul>
+    <ul>
+      <li><strong>Deep QA &amp; Exploratory AI:</strong> Add 1-hour soak/memory-leak runs, automated <code>axe-core</code> WCAG contrast checks, and an LLM exploratory agent strictly for subtle multi-feature UX anomalies beyond deterministic invariants.</li>
+      <li><strong>Richer Operational Map:</strong> Polygon hazard zones, evacuation corridors, drone path waypoints, and PR-gated CI runs uploading IncidentGuard evidence bundles as artifacts.</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    FlytBase Assignment — Live Incident Response &amp; IncidentGuard · All claims backed by live Docker execution &amp; <code>testing/evidence/</code> artifacts · Page 2 of 2
+  </div>
+</body>
+</html>
